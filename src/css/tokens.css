@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+
+  /* Paleta: verde caja · ámbar sello · papel */
+  --green-deep: #07261f;
+  --green: #0d4038;
+  --green-soft: #14584c;
+  --green-mist: #dce6e0;
+  --green-pale: #eef3ef;
+  --amber: #ed7b22;
+  --amber-lift: #ff8b33;
+  --amber-text: #8a3f07;
+  --amber-soft: #fbe7d6;
+  --amber-on-dark: #ffc99e;
+  --paper: #eef0e9;
+  --paper-deep: #e2e7dd;
+  --card: #fcfcf8;
+  --ink: #0a1a16;
+  --muted: #54645c;
+  --muted-on-dark: rgb(238 240 233 / 0.74);
+  --line: rgb(10 26 22 / 0.14);
+  --line-strong: rgb(10 26 22 / 0.48);
+  --line-soft: rgb(10 26 22 / 0.08);
+  --line-on-dark: rgb(255 255 255 / 0.18);
+  --danger: #a33a1f;
+  --danger-light: #f0a48c;
+  --danger-soft: #f4dcd4;
+  --success: #2f6c4f;
+  --white: #ffffff;
+
+  /* Tipografía */
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Medidas */
+  --shell: 74rem;
+  --pad-page: clamp(1.25rem, 4vw, 3rem);
+  --pad-card: clamp(1.5rem, 3vw, 2.5rem);
+  --gap-section: clamp(4.5rem, 9vw, 8rem);
+  --gap-block: clamp(1.5rem, 3vw, 2.5rem);
+  --radius-sm: 0.75rem;
+  --radius-md: 1.15rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999rem;
+
+  /* Sombras teñidas */
+  --shadow-s: 0 0.6rem 1.8rem rgb(7 38 31 / 0.08);
+  --shadow-m: 0 1.5rem 3.75rem rgb(7 38 31 / 0.13);
+  --shadow-l: 0 2.5rem 5.5rem rgb(7 38 31 / 0.2);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --speed: 260ms;
+
+  /* Categorías */
+  --cat-green: #0d4038;
+  --cat-forest: #14584c;
+  --cat-amber: #ed7b22;
+  --cat-clay: #a34a2a;
+  --cat-moss: #6b7f3e;
+  --cat-slate: #46605a;
+  --cat-ochre: #9a6a1e;
+}

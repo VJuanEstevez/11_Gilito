@@ -1,0 +1,287 @@
+@media (min-width: 30em) {
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 64em) {
+  .budget-summary {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .section__head--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .segmented--compact {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 56em) {
+  .site-nav {
+    display: none;
+  }
+
+  .site-header__inner {
+    min-height: 4.4rem;
+  }
+}
+
+@media (max-width: 60em) {
+  .hero__visual {
+    min-height: 26rem;
+    margin-top: 0.5rem;
+  }
+
+  .hero-chip--alert {
+    right: 4%;
+  }
+
+  .hero-chip--ticket {
+    left: 3%;
+  }
+}
+
+@media (max-width: 48em) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .budget-summary {
+    padding: 1rem;
+  }
+
+  .ticket__head .btn {
+    margin-left: auto;
+  }
+
+  .ocr__stage {
+    min-height: 25rem;
+  }
+
+  .final-cta__mark {
+    right: -2rem;
+    bottom: -4rem;
+    font-size: 22rem;
+  }
+}
+
+@media (max-width: 40em) {
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .hero {
+    padding-top: 2.5rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 12vw, 3.8rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hero__actions .btn {
+    flex: 1;
+    min-width: 12rem;
+  }
+
+  .hero__facts {
+    gap: 0.45rem 1rem;
+  }
+
+  .hero__visual {
+    min-height: 24rem;
+    padding-inline: 0;
+  }
+
+  .hero-card {
+    padding: 1.4rem;
+  }
+
+  .hero-card__balance {
+    font-size: 2.45rem;
+  }
+
+  .hero-chip {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.7rem;
+  }
+
+  .hero-chip--alert {
+    top: 0;
+    right: 0;
+  }
+
+  .hero-chip--ticket {
+    bottom: 0;
+    left: 0;
+  }
+
+  .section__title {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .budget-summary {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .budget-summary > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .budget-summary dt {
+    font-size: 0.62rem;
+  }
+
+  .budget-summary dd {
+    margin-top: 0;
+    font-size: 0.9rem;
+  }
+
+  .movement {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon body delete"
+      "icon amount delete";
+    row-gap: 0.2rem;
+    padding: 0.7rem 0.6rem;
+  }
+
+  .movement__icon {
+    grid-area: icon;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .movement__body {
+    grid-area: body;
+  }
+
+  .movement__concept {
+    font-size: 0.88rem;
+  }
+
+  .movement__amount {
+    grid-area: amount;
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .movement__delete {
+    grid-area: delete;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .recurring__body {
+    min-width: 7rem;
+  }
+
+  .ticket__head {
+    align-items: flex-start;
+  }
+
+  .ticket__head .btn {
+    width: 100%;
+  }
+
+  .report-card {
+    padding: 1.2rem;
+  }
+
+  .kpis > div {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .chart__head {
+    align-items: flex-start;
+  }
+
+  .segmented--compact {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .segmented--compact label {
+    flex: 1;
+  }
+
+  .segmented--compact label > span {
+    padding-inline: 0.5rem;
+  }
+
+  .ocr__stage {
+    min-height: 23rem;
+    padding: 1.25rem;
+  }
+
+  .receipt {
+    width: min(18rem, 100%);
+  }
+
+  .ocr__result dl {
+    grid-template-columns: 1fr;
+  }
+
+  .privacy__facts li {
+    padding: 1rem;
+  }
+
+  .final-cta__mark {
+    display: none;
+  }
+
+  .final-cta__actions .btn {
+    flex: 1;
+    min-width: 12rem;
+  }
+
+  .toasts {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+  }
+}
+
+@media (max-width: 26em) {
+  .brand__name {
+    font-size: 1.2rem;
+  }
+
+  .site-header .btn--small {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.6rem;
+  }
+
+  .movement__tag {
+    display: none;
+  }
+
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recurring__amount {
+    width: 100%;
+    padding-left: 3.35rem;
+    text-align: left;
+  }
+
+  .dialog__actions .btn {
+    flex: 1;
+  }
+}
+
+@media (hover: none) {
+  .movement__delete {
+    opacity: 1;
+  }
+}

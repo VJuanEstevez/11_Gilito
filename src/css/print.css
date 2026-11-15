@@ -1,0 +1,176 @@
+.print-report {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 1.3cm 1.2cm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #101613;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+
+  body.is-printing > *:not(.print-report) {
+    display: none !important;
+  }
+
+  body.is-printing .print-report {
+    display: block !important;
+  }
+
+  .print-report__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 0.16rem solid #0d4038;
+  }
+
+  .print-report__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .print-report__mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #0d4038;
+    color: #ffffff;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .print-report__brand strong {
+    display: block;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.1;
+  }
+
+  .print-report__brand span {
+    display: block;
+    color: #54645c;
+    font-size: 0.72rem;
+  }
+
+  .print-report__meta {
+    text-align: right;
+    color: #54645c;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .print-report__meta span {
+    display: block;
+  }
+
+  .print-report__summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+    margin: 1rem 0 1.25rem;
+  }
+
+  .print-report__summary > div {
+    padding: 0.55rem 0.65rem;
+    border: 0.04rem solid #cfd8d2;
+    border-radius: 0.35rem;
+    background: #f2f6f3;
+  }
+
+  .print-report__summary span {
+    display: block;
+    color: #54645c;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .print-report__summary strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9rem;
+  }
+
+  .print-report h2 {
+    margin: 1.1rem 0 0.4rem;
+    color: #0d4038;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .print-report table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.68rem;
+  }
+
+  .print-report thead {
+    display: table-header-group;
+  }
+
+  .print-report th,
+  .print-report td {
+    padding: 0.28rem 0.4rem;
+    border: 0.04rem solid #cfd8d2;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .print-report thead th {
+    background: #e3ebe6;
+    color: #0d4038;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .print-report .num {
+    font-family: "IBM Plex Mono", monospace;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .print-report tbody tr {
+    break-inside: avoid;
+  }
+
+  .print-report tbody tr:nth-child(even) {
+    background: #f7f9f7;
+  }
+
+  .print-report__empty {
+    padding: 0.75rem;
+    border: 0.04rem dashed #cfd8d2;
+    color: #54645c;
+    font-size: 0.7rem;
+  }
+
+  .print-report__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.4rem;
+    padding-top: 0.5rem;
+    border-top: 0.04rem solid #cfd8d2;
+    color: #54645c;
+    font-size: 0.62rem;
+  }
+}
