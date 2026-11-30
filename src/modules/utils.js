@@ -1,4 +1,4 @@
-export const STORAGE_KEY = 'gilito:state:v1'
+export const STORAGE_KEY = 'gilito:state:v2'
 export const LOCALE = 'es-ES'
 
 const numberFormatter = new Intl.NumberFormat(LOCALE, {

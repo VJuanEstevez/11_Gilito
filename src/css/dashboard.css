@@ -1,0 +1,275 @@
+/* -------------------------------------------------------------------------- */
+/* Shell de la aplicación                                                     */
+/* -------------------------------------------------------------------------- */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--drawer-width) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.views {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.view {
+  height: 100%;
+  padding: var(--pad-page);
+  overflow: hidden;
+  background:
+    radial-gradient(42rem 22rem at 105% -10%, rgb(237 123 34 / 0.07), transparent 62%),
+    var(--paper);
+}
+
+.view__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: var(--gap-block);
+}
+
+/* Navigation drawer ------------------------------------------------------- */
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.1rem 0.85rem;
+  overflow-y: auto;
+  background: var(--green-deep);
+  color: var(--white);
+  --focus-ring: var(--amber);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+}
+
+.drawer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 1.1rem;
+  border-bottom: 0.0625rem solid var(--line-on-dark);
+}
+
+.brand__mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.brand__tagline {
+  display: block;
+  color: var(--muted-on-dark);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.drawer__nav {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
+.drawer__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--muted-on-dark);
+  font-size: 0.83rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.drawer__link:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--white);
+}
+
+.drawer__link[aria-current="page"] {
+  background: var(--amber);
+  color: var(--green-deep);
+  font-weight: 600;
+}
+
+.drawer__link .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.drawer__foot {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.drawer__foot .drawer__link {
+  margin-bottom: 0.5rem;
+}
+
+.drawer__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.5rem;
+  color: var(--muted-on-dark);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.drawer__privacy .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.1rem;
+  color: var(--amber);
+}
+
+.drawer__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgb(7 38 31 / 0.55);
+}
+
+/* Barra superior ---------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: none;
+  height: var(--topbar-height);
+  padding-inline: var(--pad-page);
+  border-bottom: 0.0625rem solid var(--line);
+  background: var(--card);
+}
+
+.topbar__menu {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--green-pale);
+  color: var(--green);
+}
+
+.topbar__menu:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.topbar__brand {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.topbar__divider {
+  width: 0.0625rem;
+  height: 1.4rem;
+  background: var(--line);
+}
+
+.topbar__crumb {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__spacer {
+  flex: 1;
+}
+
+/* Rejillas de las vistas --------------------------------------------------- */
+
+.overview__grid,
+.recurring__grid,
+.reports__grid,
+.ocr__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--gap-block);
+  align-items: stretch;
+}
+
+.overview__grid,
+.reports__grid,
+.ocr__grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.recurring__grid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+}
+
+.overview__grid > .summary,
+.overview__grid > .ticket {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.overview__grid > .summary {
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+}
+
+.record__wrap {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+
+.record__wrap .form-card {
+  flex: 1;
+}
+
+.view .form-card,
+.view .report-card,
+.view .ocr__copy {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.view .ticket {
+  flex: 1;
+}

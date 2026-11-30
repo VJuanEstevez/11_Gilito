@@ -2,11 +2,9 @@ import { initStore } from './modules/store.js'
 import {
   initCursor,
   initDialogs,
-  initHeader,
-  initReveals,
-  initYear,
   toast
 } from './modules/ui.js'
+import { initNavigation } from './modules/navigation.js'
 import { initMovements } from './modules/movements.js'
 import { initAlerts } from './modules/alerts.js'
 import { initBudgets } from './modules/budgets.js'
@@ -14,19 +12,13 @@ import { initRecurring } from './modules/recurring.js'
 import { initCharts } from './modules/charts.js'
 import { initOcr } from './modules/ocr.js'
 import { initExport } from './modules/export.js'
-import { capitalize, formatMoney, monthLabel } from './modules/utils.js'
+import { initSettings } from './modules/settings.js'
+import { formatMoney } from './modules/utils.js'
 
 const due = initStore()
 
-const heroMonth = document.getElementById('hero-month')
-if (heroMonth) {
-  heroMonth.textContent = capitalize(monthLabel(new Date(), { year: true }))
-}
-
-initHeader()
+initNavigation()
 initDialogs()
-initYear()
-initReveals()
 initCursor()
 
 initMovements()
@@ -36,6 +28,7 @@ initRecurring()
 initCharts()
 initOcr()
 initExport()
+initSettings()
 
 if (due.length) {
   const names = due.map((movement) => `${movement.concept} (${formatMoney(movement.amount)})`)

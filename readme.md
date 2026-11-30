@@ -1,8 +1,10 @@
 # Gilito
 
-Landing + demo funcional de control de gastos, en español, construida con HTML5 semántico,
-CSS nativo (variables, nesting, rem) y JavaScript Vanilla en módulos ESM. Sin frameworks de
-estilos ni dependencias en tiempo de ejecución.
+Dashboard funcional de control de gastos, en español, construido con HTML5 semántico,
+CSS nativo (variables, nesting, rem) y JavaScript Vanilla en módulos ESM. La navegación usa un
+Navigation Drawer con transiciones de vista nativas (View Transitions API, con degradación
+graciosa) y cada vista ocupa exactamente el alto del viewport. Sin frameworks de estilos ni
+dependencias en tiempo de ejecución.
 
 ## Arranque
 
@@ -15,7 +17,7 @@ Vite sirve la carpeta `src` en `http://localhost:5173` (puerto fijo) con base `/
 
 ## Las 8 utilidades
 
-1. **Registro rápido** — alta de gastos e ingresos con validación y dictado por voz (Web Speech API, `es-ES`).
+1. **Registro rápido** — sección Registro con alta de gastos e ingresos, validación y dictado por voz (Web Speech API, `es-ES`).
 2. **Categorías y etiquetas** — rubros de serie más categorías propias creadas en un diálogo.
 3. **Presupuestos** — límite por categoría con barra de progreso nativa (`<progress>`) y estados: OK, cerca y superado.
 4. **Alertas y recordatorios** — avisos al 80 % del límite y de vencimientos próximos, con toasts.
@@ -26,17 +28,19 @@ Vite sirve la carpeta `src` en `http://localhost:5173` (puerto fijo) con base `/
 
 ## Datos
 
-Todo vive en `localStorage` bajo la clave `gilito:state:v1`, con datos de ejemplo sembrados al
-abrir la demo y un diálogo de restablecimiento. No hay cuentas, servidores ni analítica.
+Todo vive en `localStorage` bajo la clave `gilito:state:v2`. No hay datos de ejemplo: la app
+arranca con las categorías base y sin movimientos, presupuestos ni recurrentes. Desde
+**Ajustes** (en el cajón de navegación) se configura el umbral de avisos y se pueden borrar
+todos los datos guardados. El acceso está en el cajón de navegación. No hay cuentas, servidores ni analítica.
 
 ## Estructura
 
 ```
 src/
-  index.html        Landing y demo (diálogos, sprite de iconos)
+  index.html        Dashboard (drawer, vistas, diálogos, sprite de iconos)
   main.js           Orden de arranque
-  css/              tokens, base, layout, components, responsive, print
-  modules/          store, utils, ui, movements, budgets, alerts, recurring, charts, ocr, export
+  css/              tokens, base, layout, dashboard, transiciones, panels, componentes, ajustes, responsive, print
+  modules/          store, utils, ui, navigation, movements, budgets, alerts, recurring, charts, ocr, export, settings
 ```
 
 ## Accesibilidad

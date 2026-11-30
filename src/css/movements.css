@@ -1,0 +1,286 @@
+/* -------------------------------------------------------------------------- */
+/* Ticket de movimientos                                                      */
+/* -------------------------------------------------------------------------- */
+
+.ticket {
+  position: relative;
+  padding: var(--pad-card);
+  border: 0.0625rem solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-m);
+}
+
+.ticket__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ticket__badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--paper);
+}
+
+.ticket__badge .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.ticket__heading {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.ticket__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ticket__note {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.movements {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 31rem;
+  margin-top: 1.4rem;
+  padding-right: 0.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(10 26 22 / 0.35) transparent;
+}
+
+.movement {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.75rem 0.85rem;
+  border: 0.0625rem solid var(--line-soft);
+  border-radius: 0.85rem;
+  background: rgb(13 64 56 / 0.025);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.movement:hover {
+  border-color: var(--line);
+  background: rgb(13 64 56 / 0.05);
+}
+
+.movement__icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.movement__icon .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.movement__icon--expense {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+}
+
+.movement__icon--income {
+  background: var(--green-mist);
+  color: var(--green);
+}
+
+.movement__concept {
+  overflow: hidden;
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movement__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.movement__amount {
+  font-family: var(--font-mono);
+  font-size: 0.87rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.movement__amount--income {
+  color: var(--success);
+}
+
+.movement__tag {
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--green-pale);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.movement__delete {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.7;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.movement__delete .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.movement__delete:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+  opacity: 1;
+}
+
+.movement__delete:focus-visible {
+  opacity: 1;
+}
+
+.movement--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 8rem;
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.movement--empty .icon,
+.movement--empty svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+
+.movement.is-new {
+  animation: item-in 0.5s var(--ease);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cat-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cat-slate);
+}
+
+.cat--green {
+  background: var(--cat-green);
+}
+
+.cat--forest {
+  background: var(--cat-forest);
+}
+
+.cat--amber {
+  background: var(--cat-amber);
+}
+
+.cat--clay {
+  background: var(--cat-clay);
+}
+
+.cat--moss {
+  background: var(--cat-moss);
+}
+
+.cat--slate {
+  background: var(--cat-slate);
+}
+
+.cat--ochre {
+  background: var(--cat-ochre);
+}
+
+.cat-bg--green {
+  background: var(--cat-green);
+}
+
+.cat-bg--forest {
+  background: var(--cat-forest);
+}
+
+.cat-bg--amber {
+  background: var(--cat-amber);
+}
+
+.cat-bg--clay {
+  background: var(--cat-clay);
+}
+
+.cat-bg--moss {
+  background: var(--cat-moss);
+}
+
+.cat-bg--slate {
+  background: var(--cat-slate);
+}
+
+.cat-bg--ochre {
+  background: var(--cat-ochre);
+}
+

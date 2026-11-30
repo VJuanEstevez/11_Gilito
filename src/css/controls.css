@@ -1,0 +1,78 @@
+/* -------------------------------------------------------------------------- */
+/* Controls
+/* -------------------------------------------------------------------------- */
+
+.mic {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--green-pale);
+  color: var(--green);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.mic:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.mic .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mic.is-listening {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--green-deep);
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(237 123 34 / 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 0.65rem rgb(237 123 34 / 0);
+  }
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: none;
+  border: 0.0625rem solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--green);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.icon-btn:hover {
+  background: var(--green-pale);
+}
+
+.icon-btn--outline {
+  border-color: var(--line);
+  background: var(--green-pale);
+}
+
+.icon-btn .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+

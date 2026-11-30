@@ -7,12 +7,12 @@ import {
   getTotals,
   populateCategorySelect,
   removeMovement,
-  resetState,
   restoreMovement,
   subscribe
 } from './store.js'
 import { notifyBudgetCrossing } from './alerts.js'
-import { animateNumber, openDialog, prefersReducedMotion, toast } from './ui.js'
+import { navigateTo } from './navigation.js'
+import { animateNumber, openDialog, toast } from './ui.js'
 import {
   capitalize,
   escapeHtml,
@@ -60,6 +60,9 @@ const STOP_WORDS =
 let newestId = null
 let voiceState = null
 let pendingSource = 'manual'
+let currentStep = 1
+
+const TOTAL_STEPS = 3
 
 function getType(form) {
   return form.elements['movement-type'].value === 'income' ? 'income' : 'expense'
@@ -94,6 +97,91 @@ function clearError() {
   document.querySelectorAll('#movement-form .is-invalid').forEach((node) => {
     node.classList.remove('is-invalid')
   })
+}
+
+function updateReview() {
+  const type = getType(document.getElementById('movement-form'))
+  const concept = document.getElementById('movement-concept')?.value.trim()
+  const amount = parseAmount(document.getElementById('movement-amount')?.value || '')
+  const date = document.getElementById('movement-date')?.value
+
+  const values = {
+    'review-concept': concept || '—',
+    'review-amount': Number.isFinite(amount) && amount > 0 ? formatMoney(amount) : '—',
+    'review-date': date ? formatDay(date) : '—',
+    'review-type': type === 'income' ? 'Ingreso' : 'Gasto'
+  }
+
+  for (const [id, value] of Object.entries(values)) {
+    const node = document.getElementById(id)
+    if (node) node.textContent = value
+  }
+}
+
+function goToStep(step) {
+  const form = document.getElementById('movement-form')
+  if (!form) return
+
+  currentStep = Math.min(TOTAL_STEPS, Math.max(1, step))
+
+  form.querySelectorAll('[data-step]').forEach((node) => {
+    node.hidden = Number(node.dataset.step) !== currentStep
+  })
+
+  form.querySelectorAll('[data-step-indicator]').forEach((node) => {
+    const index = Number(node.dataset.stepIndicator)
+    node.classList.toggle('is-current', index === currentStep)
+    node.classList.toggle('is-done', index < currentStep)
+    if (index === currentStep) node.setAttribute('aria-current', 'step')
+    else node.removeAttribute('aria-current')
+  })
+
+  const back = document.getElementById('wizard-back')
+  const next = document.getElementById('wizard-next')
+  const submit = document.getElementById('wizard-submit')
+
+  if (back) back.hidden = currentStep === 1
+  if (next) next.hidden = currentStep === TOTAL_STEPS
+  if (submit) submit.hidden = currentStep !== TOTAL_STEPS
+
+  clearError()
+  if (currentStep === TOTAL_STEPS) updateReview()
+}
+
+function validateStep(step) {
+  if (step === 1) {
+    const concept = document.getElementById('movement-concept')
+    if (!concept.value.trim()) {
+      setError('Escribe un concepto para el movimiento.', concept)
+      return false
+    }
+  }
+
+  if (step === 2) {
+    const amount = document.getElementById('movement-amount')
+    const date = document.getElementById('movement-date')
+    const parsed = parseAmount(amount.value)
+
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setError('Introduce un importe mayor que 0.', amount)
+      return false
+    }
+
+    if (!date.value) {
+      setError('Elige una fecha para el movimiento.', date)
+      return false
+    }
+  }
+
+  if (step === 3) {
+    const category = document.getElementById('movement-category')
+    if (!category.value) {
+      setError('Elige una categoría.', category)
+      return false
+    }
+  }
+
+  return true
 }
 
 function renderSummary() {
@@ -346,6 +434,7 @@ function updateTypeOptions() {
 
   populateCategorySelect(select, type, select.value)
   if (label) label.textContent = type === 'income' ? 'Añadir ingreso' : 'Añadir gasto'
+  if (currentStep === TOTAL_STEPS) updateReview()
 }
 
 function initCategoryDialog() {
@@ -429,12 +518,8 @@ export function prefillMovement({
   clearError()
   setVoiceStatus('Datos del ticket cargados. Revisa y pulsa Añadir.')
 
-  form.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'center'
-  })
-
-  window.setTimeout(() => document.getElementById('movement-concept')?.focus(), 450)
+  goToStep(TOTAL_STEPS)
+  navigateTo('registro', { focusSelector: '#movement-category' })
   toast('Ticket leído. Datos listos para revisar.', { tone: 'success' })
 }
 
@@ -449,6 +534,21 @@ function initForm() {
 
   date.value = todayISO()
   updateTypeOptions()
+  goToStep(1)
+
+  document.getElementById('wizard-next')?.addEventListener('click', () => {
+    if (!validateStep(currentStep)) return
+    goToStep(currentStep + 1)
+  })
+
+  document.getElementById('wizard-back')?.addEventListener('click', () => {
+    goToStep(currentStep - 1)
+  })
+
+  document.getElementById('new-movement-button')?.addEventListener('click', () => {
+    goToStep(1)
+    navigateTo('registro', { focusSelector: '#movement-concept' })
+  })
 
   form.querySelectorAll('input[name="movement-type"]').forEach((radio) => {
     radio.addEventListener('change', () => {
@@ -513,8 +613,10 @@ function initForm() {
       { tone: 'success' }
     )
 
-    concept.value = ''
-    amount.value = ''
+    form.reset()
+    date.value = todayISO()
+    updateTypeOptions()
+    goToStep(1)
     concept.focus()
   })
 }
@@ -537,28 +639,11 @@ function initList() {
   })
 }
 
-function initReset() {
-  const open = document.getElementById('reset-demo')
-  const dialog = document.getElementById('reset-dialog')
-  const form = document.getElementById('reset-form')
-  if (!open || !dialog || !form) return
-
-  open.addEventListener('click', () => openDialog(dialog))
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-    resetState()
-    dialog.close()
-    toast('Demo restablecida con los datos de ejemplo.', { tone: 'success' })
-  })
-}
-
 export function initMovements() {
   initForm()
   initVoice()
   initList()
   initCategoryDialog()
-  initReset()
   render()
   subscribe(render)
 }

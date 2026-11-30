@@ -5,145 +5,143 @@
 }
 
 @media (max-width: 64em) {
-  .budget-summary {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .section__head--split {
+  .view__head--split {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .segmented--compact {
-    align-self: flex-start;
+  .view .budget-summary {
+    width: 100%;
+    min-width: 0;
   }
 }
 
-@media (max-width: 56em) {
-  .site-nav {
-    display: none;
-  }
-
-  .site-header__inner {
-    min-height: 4.4rem;
-  }
-}
+/* Drawer sobre el contenido ------------------------------------------------ */
 
 @media (max-width: 60em) {
-  .hero__visual {
-    min-height: 26rem;
-    margin-top: 0.5rem;
+  .app {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-chip--alert {
-    right: 4%;
+  .topbar__brand {
+    display: block;
   }
 
-  .hero-chip--ticket {
-    left: 3%;
+  .drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 120;
+    width: min(85vw, 18rem);
+    transform: translateX(-102%);
+    box-shadow: var(--shadow-l);
+    transition: transform 0.3s var(--ease);
+  }
+
+  .app.is-drawer-open .drawer {
+    transform: none;
+  }
+
+  .overview__grid,
+  .recurring__grid,
+  .reports__grid,
+  .ocr__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .view {
+    overflow-y: auto;
+  }
+
+  .view__inner {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .view .form-card,
+  .view .report-card,
+  .view .ocr__copy,
+  .view .ticket {
+    overflow: visible;
+  }
+
+  .view .movements {
+    max-height: 22rem;
+  }
+
+  .view .alerts {
+    max-height: 12rem;
   }
 }
+
+@media (min-width: 60.0625em) {
+  .app.is-drawer-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .app.is-drawer-collapsed .drawer {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .drawer {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+}
+
+/* Tablet y móvil ----------------------------------------------------------- */
 
 @media (max-width: 48em) {
   .kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .budget-summary {
-    padding: 1rem;
-  }
-
-  .ticket__head .btn {
-    margin-left: auto;
-  }
-
-  .ocr__stage {
-    min-height: 25rem;
-  }
-
-  .final-cta__mark {
-    right: -2rem;
-    bottom: -4rem;
-    font-size: 22rem;
+  .view .ocr__stage {
+    min-height: 18rem;
   }
 }
 
 @media (max-width: 40em) {
   body {
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
 
-  .hero {
-    padding-top: 2.5rem;
+  .topbar {
+    gap: 0.5rem;
   }
 
-  .hero__title {
-    font-size: clamp(2.6rem, 12vw, 3.8rem);
-    letter-spacing: -0.02em;
+  .topbar__crumb {
+    font-size: 0.85rem;
   }
 
-  .hero__actions .btn {
-    flex: 1;
-    min-width: 12rem;
+  .topbar__divider {
+    display: none;
   }
 
-  .hero__facts {
-    gap: 0.45rem 1rem;
+  .topbar__new-label {
+    display: none;
   }
 
-  .hero__visual {
-    min-height: 24rem;
-    padding-inline: 0;
-  }
-
-  .hero-card {
-    padding: 1.4rem;
-  }
-
-  .hero-card__balance {
-    font-size: 2.45rem;
-  }
-
-  .hero-chip {
-    padding: 0.6rem 0.8rem;
-    font-size: 0.7rem;
-  }
-
-  .hero-chip--alert {
-    top: 0;
-    right: 0;
-  }
-
-  .hero-chip--ticket {
-    bottom: 0;
-    left: 0;
-  }
-
-  .section__title {
-    font-size: clamp(2.2rem, 10vw, 3.2rem);
-  }
-
-  .budget-summary {
+  .view .budget-summary {
     grid-template-columns: 1fr;
-    gap: 0.45rem;
+    gap: 0.35rem;
   }
 
-  .budget-summary > div {
+  .view .budget-summary > div {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .budget-summary dt {
-    font-size: 0.62rem;
+  .view .budget-summary dt {
+    font-size: 0.6rem;
   }
 
-  .budget-summary dd {
+  .view .budget-summary dd {
     margin-top: 0;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .movement {
@@ -152,7 +150,7 @@
       "icon body delete"
       "icon amount delete";
     row-gap: 0.2rem;
-    padding: 0.7rem 0.6rem;
+    padding: 0.65rem 0.6rem;
   }
 
   .movement__icon {
@@ -166,7 +164,7 @@
   }
 
   .movement__concept {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .movement__amount {
@@ -185,63 +183,20 @@
     min-width: 7rem;
   }
 
-  .ticket__head {
-    align-items: flex-start;
-  }
-
-  .ticket__head .btn {
-    width: 100%;
-  }
-
-  .report-card {
-    padding: 1.2rem;
-  }
-
   .kpis > div {
-    padding: 0.75rem 0.8rem;
+    padding: 0.55rem 0.6rem;
   }
 
   .chart__head {
     align-items: flex-start;
   }
 
-  .segmented--compact {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .segmented--compact label {
-    flex: 1;
-  }
-
-  .segmented--compact label > span {
-    padding-inline: 0.5rem;
-  }
-
-  .ocr__stage {
-    min-height: 23rem;
-    padding: 1.25rem;
-  }
-
-  .receipt {
-    width: min(18rem, 100%);
+  .wizard__steps li {
+    font-size: 0.52rem;
   }
 
   .ocr__result dl {
     grid-template-columns: 1fr;
-  }
-
-  .privacy__facts li {
-    padding: 1rem;
-  }
-
-  .final-cta__mark {
-    display: none;
-  }
-
-  .final-cta__actions .btn {
-    flex: 1;
-    min-width: 12rem;
   }
 
   .toasts {
@@ -253,12 +208,12 @@
 
 @media (max-width: 26em) {
   .brand__name {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
 
-  .site-header .btn--small {
-    padding: 0.55rem 0.75rem;
-    font-size: 0.6rem;
+  .topbar .btn--small {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.58rem;
   }
 
   .movement__tag {

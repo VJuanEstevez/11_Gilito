@@ -1,0 +1,211 @@
+/* -------------------------------------------------------------------------- */
+/* Paneles compactos                                                          */
+/* -------------------------------------------------------------------------- */
+
+
+/* Compactación de paneles -------------------------------------------------- */
+
+.view .summary,
+.view .export-card,
+.view .recurring__aside,
+.view .report-card,
+.view .ticket,
+.view .form-card {
+  padding: var(--pad-card);
+}
+
+.view .card__title,
+.view .export-card__title {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+.view .summary__title,
+.view .panel__title {
+  font-size: 1.3rem;
+}
+
+.view .summary__stats {
+  margin-top: 0.7rem;
+}
+
+.view .summary__stats > div {
+  padding: 0.4rem 0;
+}
+
+.view .summary__balance dd {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+}
+
+.view .summary__alerts {
+  margin-top: 0.8rem;
+  padding-top: 0.7rem;
+}
+
+.view .alerts {
+  max-height: 9rem;
+}
+
+.view .movements {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  margin-top: 0.8rem;
+}
+
+.view .budget-summary {
+  min-width: 24rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.view .budget,
+.view .recurring__main {
+  padding: 0.9rem 1rem;
+}
+
+.view .budget__figures strong {
+  font-size: 1.15rem;
+}
+
+.view .budget__bar {
+  margin-top: 0.6rem;
+}
+
+.view .recurring__total {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+}
+
+.view .kpis {
+  gap: 0.4rem;
+}
+
+.view .kpis > div {
+  padding: 0.55rem 0.65rem;
+}
+
+.view .kpis dd {
+  font-size: 1.05rem;
+}
+
+.view .chart {
+  margin-top: 1rem;
+}
+
+.view .chart__canvas svg {
+  width: 100%;
+  height: clamp(8rem, 20vh, 12rem);
+}
+
+.view .breakdown {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+}
+
+.view .export-card__actions {
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.view .export-btn {
+  padding: 0.55rem 0.65rem;
+}
+
+.view .export-btn__icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.view .ocr__stage {
+  min-height: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.view .receipt {
+  width: min(15rem, 100%);
+}
+
+.view .receipt__paper {
+  padding: 1.1rem 1rem;
+}
+
+.view .ocr__copy {
+  padding: var(--pad-card);
+}
+
+.view .ocr__steps {
+  gap: 0.6rem;
+}
+
+.view .ocr__steps li {
+  padding-bottom: 0.6rem;
+}
+
+.view .ocr__actions {
+  margin-top: 0.9rem;
+}
+
+.view .ocr__status {
+  min-height: 0;
+  margin-top: 0.8rem;
+  padding: 0.55rem 0.75rem;
+}
+
+.view .ocr__result {
+  margin-top: 0.8rem;
+  padding: 0.85rem;
+}
+
+.view .ocr__disclaimer {
+  margin-top: 0.6rem;
+}
+
+.view .summary .eyebrow--accent,
+.view .recurring__aside .eyebrow--accent,
+.view .export-card .eyebrow--accent {
+  color: var(--amber-on-dark);
+}
+
+.view .ocr__copy {
+  color: var(--ink);
+}
+
+.view .ocr__steps li {
+  border-bottom-color: var(--line-soft);
+}
+
+.view .ocr__step-num {
+  color: var(--amber-text);
+}
+
+.view .ocr__steps p,
+.view .ocr__status,
+.view .ocr__disclaimer,
+.view .ocr__result dt,
+.view .ocr__result dd {
+  color: var(--muted);
+}
+
+.view .ocr__status {
+  background: var(--green-pale);
+}
+
+.view .ocr__result {
+  border-color: var(--line-soft);
+  background: var(--green-pale);
+}
+
+.view .recurring__main > .btn {
+  flex: none;
+  margin-top: 0.75rem;
+}
+
+.chart__data summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.chart__data summary .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}

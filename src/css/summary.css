@@ -1,0 +1,205 @@
+/* -------------------------------------------------------------------------- */
+/* Resumen del mes                                                            */
+/* -------------------------------------------------------------------------- */
+
+.summary {
+  position: relative;
+  overflow: hidden;
+  padding: var(--pad-card);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 50% at 90% 0%, rgb(237 123 34 / 0.18), transparent 65%),
+    linear-gradient(155deg, var(--green) 0%, var(--green) 46%, var(--green-deep) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-l);
+  --focus-ring: var(--amber);
+}
+
+.summary > * {
+  position: relative;
+  z-index: 1;
+}
+
+.summary__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summary__stats {
+  margin-top: 1.5rem;
+}
+
+.summary__stats > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 0.0625rem solid var(--line-on-dark);
+}
+
+.summary__stats dt {
+  color: var(--muted-on-dark);
+  font-size: 0.76rem;
+}
+
+.summary__stats dd {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.summary__stats dd span {
+  margin-left: 0.25rem;
+  color: var(--muted-on-dark);
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.summary__stats .summary__balance {
+  padding-block: 1rem;
+}
+
+.summary__balance dd {
+  color: var(--amber);
+  font-size: clamp(2.3rem, 5.5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+.summary__meter {
+  height: 0.45rem;
+  margin-top: 1.2rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.14);
+}
+
+.summary__meter-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--amber);
+  transition: width 0.8s var(--ease);
+}
+
+.summary__note {
+  margin-top: 0.6rem;
+  color: var(--muted-on-dark);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.summary__alerts {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 0.0625rem solid var(--line-on-dark);
+}
+
+.summary__alerts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.summary__alerts-head h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.badge {
+  min-width: 1.6rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: var(--green-deep);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.alerts {
+  display: grid;
+  gap: 0.55rem;
+  max-height: 14rem;
+  margin-top: 0.9rem;
+  padding-right: 0.2rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+}
+
+.alerts:focus-visible,
+.movements:focus-visible {
+  outline-offset: 0.3rem;
+}
+
+.alert {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border: 0.0625rem solid rgb(255 255 255 / 0.1);
+  border-left: 0.15rem solid rgb(255 255 255 / 0.32);
+  border-radius: 0.55rem;
+  background: rgb(255 255 255 / 0.05);
+}
+
+.alert__icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
+  color: var(--muted-on-dark);
+}
+
+.alert__title {
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.alert__detail {
+  margin-top: 0.15rem;
+  color: var(--muted-on-dark);
+  font-size: 0.69rem;
+  line-height: 1.4;
+}
+
+.alert--over {
+  border-left-color: var(--danger-light);
+}
+
+.alert--over .alert__icon {
+  color: var(--danger-light);
+}
+
+.alert--near {
+  border-left-color: var(--amber);
+}
+
+.alert--near .alert__icon {
+  color: var(--amber);
+}
+
+.alert--empty {
+  border-style: dashed;
+  border-left-color: transparent;
+  background: transparent;
+}
+
+.alert--empty .alert__icon {
+  color: var(--amber);
+}
+

@@ -186,8 +186,8 @@ function buildPrintReport() {
     </section>
 
     <footer class="print-report__foot">
-      <span>Gilito · Demo local</span>
-      <span>Los datos de esta demo viven únicamente en tu navegador.</span>
+      <span>Gilito · Finanzas en local</span>
+      <span>Tus datos viven únicamente en este navegador.</span>
     </footer>`
 }
 

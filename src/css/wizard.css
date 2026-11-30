@@ -1,0 +1,135 @@
+/* -------------------------------------------------------------------------- */
+/* Formulario multipasos                                                      */
+/* -------------------------------------------------------------------------- */
+
+.wizard__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.wizard__steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding-top: 0.45rem;
+  border-top: 0.1875rem solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.wizard__steps li.is-current {
+  border-top-color: var(--amber);
+  color: var(--amber-text);
+}
+
+.wizard__steps li.is-done {
+  border-top-color: var(--green);
+  color: var(--green);
+}
+
+.wizard__step-num {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green-pale);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.wizard__steps li.is-current .wizard__step-num {
+  background: var(--amber);
+  color: var(--green-deep);
+}
+
+.wizard__steps li.is-done .wizard__step-num {
+  background: var(--green);
+  color: var(--white);
+}
+
+.wizard__step {
+  animation: wizard-step-in 0.3s var(--ease);
+}
+
+.wizard__step[hidden] {
+  display: none;
+}
+
+@keyframes wizard-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wizard__step-title {
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.wizard__review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.4rem;
+  padding: 0.85rem;
+  border: 0.0625rem solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--green-pale);
+}
+
+.wizard__review > div {
+  min-width: 0;
+}
+
+.wizard__review dt {
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wizard__review dd {
+  overflow: hidden;
+  margin-top: 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wizard__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.form-card .wizard__actions .btn {
+  width: auto;
+  flex: 1;
+  margin-top: 0;
+}
+
+.form-card .wizard__actions .btn--ghost {
+  flex: 0 0 auto;
+}

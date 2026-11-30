@@ -33,12 +33,12 @@
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Medidas */
-  --shell: 74rem;
-  --pad-page: clamp(1.25rem, 4vw, 3rem);
-  --pad-card: clamp(1.5rem, 3vw, 2.5rem);
-  --gap-section: clamp(4.5rem, 9vw, 8rem);
-  --gap-block: clamp(1.5rem, 3vw, 2.5rem);
+  /* Medidas del dashboard */
+  --drawer-width: 15rem;
+  --topbar-height: 4rem;
+  --pad-page: clamp(1rem, 1.8vw, 1.6rem);
+  --pad-card: clamp(1rem, 1.7vw, 1.4rem);
+  --gap-block: clamp(0.75rem, 1.4vw, 1.1rem);
   --radius-sm: 0.75rem;
   --radius-md: 1.15rem;
   --radius-lg: 1.75rem;

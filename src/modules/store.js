@@ -30,90 +30,10 @@ const listeners = new Set()
 let state = null
 let storageAvailable = true
 
-function dayAgo(reference, days, day) {
-  const date = new Date(reference.getFullYear(), reference.getMonth(), 1)
-  const available = Math.max(1, day)
-  date.setDate(Math.max(1, available - days))
-  return toISODate(date)
-}
-
-function monthDate(reference, offset, day) {
-  const date = new Date(reference.getFullYear(), reference.getMonth() + offset, 1)
-  const last = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
-  date.setDate(Math.min(day, last))
-  return toISODate(date)
-}
-
-function seed() {
-  const now = new Date()
-  const day = now.getDate()
-  const previous = []
-
-  for (let offset = -5; offset <= -1; offset += 1) {
-    const factor = 1 + ((Math.abs(offset) % 3) * 0.07)
-    const rows = [
-      ['Nómina', 2450, 'salary', 'income', 1],
-      ['Alquiler', 750, 'home', 'expense', 1],
-      ['Supermercado', 430 * factor, 'food', 'expense', 4],
-      ['Metro y bus', 78 * factor, 'transport', 'expense', 7],
-      ['Ocio', 145 * factor, 'leisure', 'expense', 11],
-      ['Farmacia', 32, 'health', 'expense', 15],
-      ['Suscripciones', 31.97, 'subscriptions', 'expense', 19],
-      ['Varios', 64 * factor, 'other', 'expense', 24]
-    ]
-
-    for (const [concept, amount, category, type, dayOfMonth] of rows) {
-      previous.push({
-        id: uid('mov'),
-        type,
-        concept,
-        amount: round2(amount),
-        category,
-        date: monthDate(now, offset, dayOfMonth),
-        source: 'manual'
-      })
-    }
-  }
-
-  const currentRows = [
-    ['Nómina', 2450, 'salary', 'income', 13],
-    ['Alquiler', 750, 'home', 'expense', 13],
-    ['Supermercado', 68.4, 'food', 'expense', 12],
-    ['Metro', 9.5, 'transport', 'expense', 12],
-    ['Café con leche', 3.2, 'food', 'expense', 11],
-    ['Cena con amigos', 24.5, 'leisure', 'expense', 11],
-    ['Farmacia', 12.9, 'health', 'expense', 10],
-    ['Compra semanal', 54.3, 'food', 'expense', 10],
-    ['Gasolina', 45, 'transport', 'expense', 9],
-    ['Cine', 18, 'leisure', 'expense', 8],
-    ['Fisioterapia', 65, 'health', 'expense', 7],
-    ['Regalo de cumpleaños', 85, 'other', 'expense', 6],
-    ['Concierto', 55, 'leisure', 'expense', 5],
-    ['Bar', 34.5, 'leisure', 'expense', 4],
-    ['Lavandería', 18, 'other', 'expense', 3],
-    ['Varios', 15, 'other', 'expense', 2],
-    ['Restaurante', 32.8, 'food', 'expense', 1],
-    ['Compra express', 38.9, 'food', 'expense', 1],
-    ['Netflix', 12.99, 'subscriptions', 'expense', 0],
-    ['Bono transporte', 20, 'transport', 'expense', 0],
-    ['Comida a domicilio', 24.5, 'food', 'expense', 0]
-  ]
-
-  const current = currentRows.map(([concept, amount, category, type, offset]) => ({
-    id: uid('mov'),
-    type,
-    concept,
-    amount: round2(amount),
-    category,
-    date: dayAgo(now, offset, day),
-    source: 'manual'
-  }))
-
-  const nextMonth = toISODate(new Date(now.getFullYear(), now.getMonth() + 1, 1))
-
+function emptyState() {
   return {
-    version: 1,
-    movements: [...current, ...previous],
+    version: 2,
+    movements: [],
     categories: [
       { id: 'food', name: 'Comida', kind: 'expense', color: 'green' },
       { id: 'transport', name: 'Transporte', kind: 'expense', color: 'slate' },
@@ -125,75 +45,20 @@ function seed() {
       { id: 'salary', name: 'Nómina', kind: 'income', color: 'green' },
       { id: 'extras', name: 'Extras', kind: 'income', color: 'moss' }
     ],
-    budgets: {
-      food: 380,
-      transport: 160,
-      leisure: 150,
-      home: 800,
-      health: 80,
-      subscriptions: 50,
-      other: 100
-    },
-    recurring: [
-      {
-        id: uid('rec'),
-        concept: 'Spotify',
-        type: 'expense',
-        amount: 11.99,
-        category: 'subscriptions',
-        frequency: 'monthly',
-        nextDate: todayISO(),
-        active: true
-      },
-      {
-        id: uid('rec'),
-        concept: 'Netflix',
-        type: 'expense',
-        amount: 12.99,
-        category: 'subscriptions',
-        frequency: 'monthly',
-        nextDate: addDays(todayISO(), 4),
-        active: true
-      },
-      {
-        id: uid('rec'),
-        concept: 'Alquiler',
-        type: 'expense',
-        amount: 750,
-        category: 'home',
-        frequency: 'monthly',
-        nextDate: nextMonth,
-        active: true
-      },
-      {
-        id: uid('rec'),
-        concept: 'Nómina',
-        type: 'income',
-        amount: 2450,
-        category: 'salary',
-        frequency: 'monthly',
-        nextDate: nextMonth,
-        active: true
-      },
-      {
-        id: uid('rec'),
-        concept: 'Gimnasio',
-        type: 'expense',
-        amount: 29.99,
-        category: 'health',
-        frequency: 'monthly',
-        nextDate: addDays(todayISO(), 11),
-        active: true
-      }
-    ],
+    budgets: {},
+    recurring: [],
     settings: {
       alertThreshold: 0.8
     }
   }
 }
 
+function seed() {
+  return emptyState()
+}
+
 function normalize(raw) {
-  if (!raw || raw.version !== 1) return null
+  if (!raw || raw.version !== 2) return null
   if (!Array.isArray(raw.movements) || !Array.isArray(raw.categories)) return null
   if (!Array.isArray(raw.recurring)) raw.recurring = []
   if (!raw.budgets || typeof raw.budgets !== 'object') raw.budgets = {}
@@ -249,12 +114,18 @@ export function initStore() {
   return due
 }
 
-export function resetState() {
-  state = seed()
-  const due = runDueRecurring()
+export function clearState() {
+  state = emptyState()
   persist()
   notify()
-  return due
+}
+
+export function setAlertThreshold(value) {
+  const number = Number(value)
+  if (!Number.isFinite(number)) return
+  getState().settings.alertThreshold = Math.min(1, Math.max(0.5, number))
+  persist()
+  notify()
 }
 
 /* ------------------------------------------------------------------ */

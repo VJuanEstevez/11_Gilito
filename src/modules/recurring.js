@@ -92,6 +92,7 @@ function render() {
             data-recurring-register="${item.id}"
             ${item.active ? '' : 'disabled'}
           >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
             Registrar
           </button>
         </li>`

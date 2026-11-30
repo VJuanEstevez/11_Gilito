@@ -1,0 +1,152 @@
+/* -------------------------------------------------------------------------- */
+/* Botones                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 1.5rem;
+  border: 0.0625rem solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.btn .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.btn:hover {
+  transform: translateY(-0.15rem);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.btn--amber {
+  background: var(--amber);
+  color: var(--green-deep);
+  box-shadow: 0 0.9rem 1.8rem rgb(237 123 34 / 0.28);
+}
+
+.btn--amber:hover {
+  background: var(--amber-lift);
+  box-shadow: 0 1.4rem 2.6rem rgb(237 123 34 / 0.35);
+}
+
+.btn--green {
+  background: var(--green);
+  color: var(--white);
+  box-shadow: 0 0.8rem 1.7rem rgb(13 64 56 / 0.22);
+}
+
+.btn--green:hover {
+  background: var(--green-soft);
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--ghost:hover {
+  border-color: var(--green);
+  background: var(--white);
+}
+
+.btn--ghost-light {
+  border-color: rgb(255 255 255 / 0.32);
+  background: transparent;
+  color: var(--white);
+}
+
+.btn--ghost-light:hover {
+  border-color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.btn--outline {
+  border-color: rgb(13 64 56 / 0.4);
+  background: transparent;
+  color: var(--green);
+}
+
+.btn--outline:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn--outline-dark {
+  border-color: rgb(7 38 31 / 0.45);
+  background: transparent;
+  color: var(--green-deep);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--green-deep);
+  background: var(--green-deep);
+  color: var(--white);
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.btn--danger:hover {
+  background: #8c2f18;
+}
+
+.btn--small {
+  padding: 0.65rem 1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.btn--tiny {
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+}
+
+.btn--tiny .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.btn--file {
+  cursor: pointer;
+}
+
+.btn--file:focus-within {
+  outline: 0.1875rem solid var(--amber);
+  outline-offset: 0.2rem;
+}
+
+.btn--file:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+

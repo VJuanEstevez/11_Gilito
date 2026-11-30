@@ -5,14 +5,13 @@
 }
 
 html {
+  height: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  height: 100%;
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -156,14 +155,6 @@ code {
   outline-color: var(--amber);
 }
 
-#main {
-  scroll-margin-top: 6rem;
-}
-
-#main:focus {
-  outline: none;
-}
-
 .noscript {
   padding: 0.9rem 1.1rem;
   border-left: 0.2rem solid var(--amber);
@@ -206,29 +197,7 @@ code {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Revelado al hacer scroll                                                    */
-/* -------------------------------------------------------------------------- */
-
-.has-js .reveal {
-  opacity: 0;
-  transform: translateY(1.5rem);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
-  transition-delay: var(--reveal-delay, 0s);
-}
-
-.has-js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
@@ -237,11 +206,6 @@ code {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
-  }
-
-  .has-js .reveal {
-    opacity: 1;
-    transform: none;
   }
 
   .cursor-ring {

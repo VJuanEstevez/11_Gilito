@@ -62,7 +62,9 @@ export function toast(message, { tone = 'default', actionLabel = '', onAction = 
     const action = document.createElement('button')
     action.type = 'button'
     action.className = 'toast__action'
-    action.textContent = actionLabel
+    action.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-reset"></use></svg>'
+    action.append(document.createTextNode(actionLabel))
     action.addEventListener('click', () => {
       onAction()
       item.remove()
@@ -91,46 +93,6 @@ export function toast(message, { tone = 'default', actionLabel = '', onAction = 
   item.addEventListener('focusin', hold)
   item.addEventListener('mouseleave', release)
   item.addEventListener('focusout', release)
-}
-
-export function initReveals() {
-  const items = [...document.querySelectorAll('.reveal')]
-  if (!items.length) return
-
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    items.forEach((node) => node.classList.add('is-visible'))
-    return
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    },
-    { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
-  )
-
-  items.forEach((node) => observer.observe(node))
-}
-
-export function initHeader() {
-  const header = document.getElementById('site-header')
-  if (!header) return
-
-  const update = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 12)
-  }
-
-  update()
-  window.addEventListener('scroll', update, { passive: true })
-}
-
-export function initYear() {
-  const node = document.getElementById('year')
-  if (node) node.textContent = String(new Date().getFullYear())
 }
 
 export function openDialog(dialog) {
