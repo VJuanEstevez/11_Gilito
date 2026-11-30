@@ -9,6 +9,7 @@ import { initCharts } from "./modules/charts.js";
 import { initOcr } from "./modules/ocr.js";
 import { initExport } from "./modules/export.js";
 import { initSettings } from "./modules/settings.js";
+import { initPwa } from "./modules/pwa.js";
 import { formatMoney } from "./modules/utils.js";
 
 const due = initStore();
@@ -25,6 +26,13 @@ initCharts();
 initOcr();
 initExport();
 initSettings();
+initPwa();
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
 
 if (due.length) {
   const names = due.map((movement) => `${movement.concept} (${formatMoney(movement.amount)})`);

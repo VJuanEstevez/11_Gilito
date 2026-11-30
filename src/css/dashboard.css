@@ -138,6 +138,11 @@
   margin-bottom: 0.5rem;
 }
 
+.drawer__install {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
 .drawer__privacy {
   display: flex;
   align-items: flex-start;
@@ -277,4 +282,18 @@
 
 .view .ticket {
   flex: 1;
+}
+
+/* Zonas seguras de iOS en modo standalone ---------------------------------- */
+
+@supports (padding-top: env(safe-area-inset-top)) {
+  .topbar {
+    height: calc(var(--topbar-height) + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .drawer {
+    padding-top: calc(1.1rem + env(safe-area-inset-top));
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+  }
 }

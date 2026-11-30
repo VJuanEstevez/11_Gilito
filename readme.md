@@ -13,7 +13,7 @@ pnpm install
 pnpm dev
 ```
 
-Vite sirve la carpeta `src` en `http://localhost:5173` (puerto fijo) con base `/11_Gilito/`.
+Vite sirve la carpeta `src` en `http://localhost:5173/11_Gilito/` (base `/11_Gilito/`, despliegue en GitHub Pages bajo subruta). Para probar la PWA: `pnpm build && pnpm exec vite preview`.
 
 ## Las 8 utilidades
 
@@ -31,16 +31,26 @@ Vite sirve la carpeta `src` en `http://localhost:5173` (puerto fijo) con base `/
 Todo vive en `localStorage` bajo la clave `gilito:state:v2`. No hay datos de ejemplo: la app
 arranca con las categorías base y sin movimientos, presupuestos ni recurrentes. Desde
 **Ajustes** (en el cajón de navegación) se configura el umbral de avisos y se pueden borrar
-todos los datos guardados. El acceso está en el cajón de navegación. No hay cuentas, servidores ni analítica.
+todos los datos guardados. No hay cuentas, servidores ni analítica.
+
+## PWA
+
+Instalable en Android (Chrome) y iOS (Safari, «Añadir a pantalla de inicio») y funcional sin red
+tras la primera carga. Sin librerías: `manifest.webmanifest`, `sw.js` (App Shell precacheado,
+navegación *Network First*, assets locales *Cache First* y recursos externos *Stale-While-Revalidate*)
+y registro del service worker desde `main.js`. Las rutas PWA son relativas al scope, válidas tanto
+en `/11_Gilito/` como en la raíz. Si cambias el nombre de los archivos del App Shell, sube la
+versión de `CACHE_NAME` en `sw.js`.
 
 ## Estructura
 
 ```
 src/
   index.html        Dashboard (drawer, vistas, diálogos, sprite de iconos)
-  main.js           Orden de arranque
+  main.js           Orden de arranque y registro del service worker
   css/              tokens, base, layout, dashboard, transiciones, panels, componentes, ajustes, responsive, print
-  modules/          store, utils, ui, navigation, movements, budgets, alerts, recurring, charts, ocr, export, settings
+  modules/          store, utils, ui, navigation, movements, budgets, alerts, recurring, charts, ocr, export, settings, pwa
+  public/           manifest.webmanifest, sw.js, icons/ (PWA)
 ```
 
 ## Accesibilidad
