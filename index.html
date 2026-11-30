@@ -2,27 +2,33 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#07261F" />
     <meta name="author" content="Juan Estevez" />
     <meta
       name="description"
       content="Gilito: control de gastos sin fricción. Registro rápido, presupuestos con avisos, recurrentes, informes y exportación. Todo en tu navegador."
     />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gilito" />
     <title>Gilito — Tu mes, bajo control</title>
 
+    <link rel="manifest" href="/11_Gilito/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/11_Gilito/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/11_Gilito/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
     />
-    <link rel="stylesheet" href="data:text/css;base64,LnByaW50LXJlcG9ydCB7CiAgZGlzcGxheTogbm9uZTsKfQoKQG1lZGlhIHByaW50IHsKICBAcGFnZSB7CiAgICBzaXplOiBBNDsKICAgIG1hcmdpbjogMS4zY20gMS4yY207CiAgfQoKICBodG1sLAogIGJvZHkgewogICAgYmFja2dyb3VuZDogI2ZmZmZmZiAhaW1wb3J0YW50OwogICAgY29sb3I6ICMxMDE2MTM7CiAgICBmb250LWZhbWlseTogIklCTSBQbGV4IFNhbnMiLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDkuNXB0OwogICAgbGluZS1oZWlnaHQ6IDEuNDU7CiAgfQoKICBib2R5LmlzLXByaW50aW5nID4gKjpub3QoLnByaW50LXJlcG9ydCkgewogICAgZGlzcGxheTogbm9uZSAhaW1wb3J0YW50OwogIH0KCiAgYm9keS5pcy1wcmludGluZyAucHJpbnQtcmVwb3J0IHsKICAgIGRpc3BsYXk6IGJsb2NrICFpbXBvcnRhbnQ7CiAgfQoKICAucHJpbnQtcmVwb3J0X19oZWFkIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogZmxleC1zdGFydDsKICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICAgIGdhcDogMS41cmVtOwogICAgcGFkZGluZy1ib3R0b206IDAuNTVyZW07CiAgICBib3JkZXItYm90dG9tOiAwLjE2cmVtIHNvbGlkICMwZDQwMzg7CiAgfQoKICAucHJpbnQtcmVwb3J0X19icmFuZCB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGdhcDogMC41NXJlbTsKICB9CgogIC5wcmludC1yZXBvcnRfX21hcmsgewogICAgZGlzcGxheTogZ3JpZDsKICAgIHBsYWNlLWl0ZW1zOiBjZW50ZXI7CiAgICB3aWR0aDogMnJlbTsKICAgIGhlaWdodDogMnJlbTsKICAgIGJvcmRlci1yYWRpdXM6IDUwJTsKICAgIGJhY2tncm91bmQ6ICMwZDQwMzg7CiAgICBjb2xvcjogI2ZmZmZmZjsKICAgIGZvbnQtZmFtaWx5OiAiQnJpY29sYWdlIEdyb3Rlc3F1ZSIsIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDFyZW07CiAgICBmb250LXdlaWdodDogNzAwOwogIH0KCiAgLnByaW50LXJlcG9ydF9fYnJhbmQgc3Ryb25nIHsKICAgIGRpc3BsYXk6IGJsb2NrOwogICAgZm9udC1mYW1pbHk6ICJCcmljb2xhZ2UgR3JvdGVzcXVlIiwgc2Fucy1zZXJpZjsKICAgIGZvbnQtc2l6ZTogMS4wNXJlbTsKICAgIGxpbmUtaGVpZ2h0OiAxLjE7CiAgfQoKICAucHJpbnQtcmVwb3J0X19icmFuZCBzcGFuIHsKICAgIGRpc3BsYXk6IGJsb2NrOwogICAgY29sb3I6ICM1NDY0NWM7CiAgICBmb250LXNpemU6IDAuNzJyZW07CiAgfQoKICAucHJpbnQtcmVwb3J0X19tZXRhIHsKICAgIHRleHQtYWxpZ246IHJpZ2h0OwogICAgY29sb3I6ICM1NDY0NWM7CiAgICBmb250LXNpemU6IDAuN3JlbTsKICAgIGxpbmUtaGVpZ2h0OiAxLjU7CiAgfQoKICAucHJpbnQtcmVwb3J0X19tZXRhIHNwYW4gewogICAgZGlzcGxheTogYmxvY2s7CiAgfQoKICAucHJpbnQtcmVwb3J0X19zdW1tYXJ5IHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCg0LCAxZnIpOwogICAgZ2FwOiAwLjQ1cmVtOwogICAgbWFyZ2luOiAxcmVtIDAgMS4yNXJlbTsKICB9CgogIC5wcmludC1yZXBvcnRfX3N1bW1hcnkgPiBkaXYgewogICAgcGFkZGluZzogMC41NXJlbSAwLjY1cmVtOwogICAgYm9yZGVyOiAwLjA0cmVtIHNvbGlkICNjZmQ4ZDI7CiAgICBib3JkZXItcmFkaXVzOiAwLjM1cmVtOwogICAgYmFja2dyb3VuZDogI2YyZjZmMzsKICB9CgogIC5wcmludC1yZXBvcnRfX3N1bW1hcnkgc3BhbiB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIGNvbG9yOiAjNTQ2NDVjOwogICAgZm9udC1zaXplOiAwLjYycmVtOwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMDhlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgfQoKICAucHJpbnQtcmVwb3J0X19zdW1tYXJ5IHN0cm9uZyB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIG1hcmdpbi10b3A6IDAuMTVyZW07CiAgICBmb250LWZhbWlseTogIklCTSBQbGV4IE1vbm8iLCBtb25vc3BhY2U7CiAgICBmb250LXNpemU6IDAuOXJlbTsKICB9CgogIC5wcmludC1yZXBvcnQgaDIgewogICAgbWFyZ2luOiAxLjFyZW0gMCAwLjRyZW07CiAgICBjb2xvcjogIzBkNDAzODsKICAgIGZvbnQtZmFtaWx5OiAiQnJpY29sYWdlIEdyb3Rlc3F1ZSIsIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDAuODZyZW07CiAgICBsZXR0ZXItc3BhY2luZzogMC4xZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgYnJlYWstYWZ0ZXI6IGF2b2lkOwogIH0KCiAgLnByaW50LXJlcG9ydCB0YWJsZSB7CiAgICB3aWR0aDogMTAwJTsKICAgIGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7CiAgICBmb250LXNpemU6IDAuNjhyZW07CiAgfQoKICAucHJpbnQtcmVwb3J0IHRoZWFkIHsKICAgIGRpc3BsYXk6IHRhYmxlLWhlYWRlci1ncm91cDsKICB9CgogIC5wcmludC1yZXBvcnQgdGgsCiAgLnByaW50LXJlcG9ydCB0ZCB7CiAgICBwYWRkaW5nOiAwLjI4cmVtIDAuNHJlbTsKICAgIGJvcmRlcjogMC4wNHJlbSBzb2xpZCAjY2ZkOGQyOwogICAgdGV4dC1hbGlnbjogbGVmdDsKICAgIHZlcnRpY2FsLWFsaWduOiB0b3A7CiAgfQoKICAucHJpbnQtcmVwb3J0IHRoZWFkIHRoIHsKICAgIGJhY2tncm91bmQ6ICNlM2ViZTY7CiAgICBjb2xvcjogIzBkNDAzODsKICAgIGZvbnQtc2l6ZTogMC42cmVtOwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMDZlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgfQoKICAucHJpbnQtcmVwb3J0IC5udW0gewogICAgZm9udC1mYW1pbHk6ICJJQk0gUGxleCBNb25vIiwgbW9ub3NwYWNlOwogICAgdGV4dC1hbGlnbjogcmlnaHQ7CiAgICB3aGl0ZS1zcGFjZTogbm93cmFwOwogIH0KCiAgLnByaW50LXJlcG9ydCB0Ym9keSB0ciB7CiAgICBicmVhay1pbnNpZGU6IGF2b2lkOwogIH0KCiAgLnByaW50LXJlcG9ydCB0Ym9keSB0cjpudGgtY2hpbGQoZXZlbikgewogICAgYmFja2dyb3VuZDogI2Y3ZjlmNzsKICB9CgogIC5wcmludC1yZXBvcnRfX2VtcHR5IHsKICAgIHBhZGRpbmc6IDAuNzVyZW07CiAgICBib3JkZXI6IDAuMDRyZW0gZGFzaGVkICNjZmQ4ZDI7CiAgICBjb2xvcjogIzU0NjQ1YzsKICAgIGZvbnQtc2l6ZTogMC43cmVtOwogIH0KCiAgLnByaW50LXJlcG9ydF9fZm9vdCB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgZ2FwOiAxcmVtOwogICAgbWFyZ2luLXRvcDogMS40cmVtOwogICAgcGFkZGluZy10b3A6IDAuNXJlbTsKICAgIGJvcmRlci10b3A6IDAuMDRyZW0gc29saWQgI2NmZDhkMjsKICAgIGNvbG9yOiAjNTQ2NDVjOwogICAgZm9udC1zaXplOiAwLjYycmVtOwogIH0KfQo=" media="print" />
+    <link rel="stylesheet" href="data:text/css;base64,LnByaW50LXJlcG9ydCB7CiAgZGlzcGxheTogbm9uZTsKfQoKQG1lZGlhIHByaW50IHsKICBAcGFnZSB7CiAgICBzaXplOiBhNDsKICAgIG1hcmdpbjogMS4zY20gMS4yY207CiAgfQoKICBodG1sLAogIGJvZHkgewogICAgYmFja2dyb3VuZDogI2ZmZiAhaW1wb3J0YW50OwogICAgY29sb3I6ICMxMDE2MTM7CiAgICBmb250LWZhbWlseTogIklCTSBQbGV4IFNhbnMiLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDkuNXB0OwogICAgbGluZS1oZWlnaHQ6IDEuNDU7CiAgfQoKICBib2R5LmlzLXByaW50aW5nID4gKjpub3QoLnByaW50LXJlcG9ydCkgewogICAgZGlzcGxheTogbm9uZSAhaW1wb3J0YW50OwogIH0KCiAgYm9keS5pcy1wcmludGluZyAucHJpbnQtcmVwb3J0IHsKICAgIGRpc3BsYXk6IGJsb2NrICFpbXBvcnRhbnQ7CiAgfQoKICAucHJpbnQtcmVwb3J0X19oZWFkIHsKICAgIGRpc3BsYXk6IGZsZXg7CiAgICBhbGlnbi1pdGVtczogZmxleC1zdGFydDsKICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjsKICAgIGdhcDogMS41cmVtOwogICAgcGFkZGluZy1ib3R0b206IDAuNTVyZW07CiAgICBib3JkZXItYm90dG9tOiAwLjE2cmVtIHNvbGlkICMwZDQwMzg7CiAgfQoKICAucHJpbnQtcmVwb3J0X19icmFuZCB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAgYWxpZ24taXRlbXM6IGNlbnRlcjsKICAgIGdhcDogMC41NXJlbTsKICB9CgogIC5wcmludC1yZXBvcnRfX21hcmsgewogICAgZGlzcGxheTogZ3JpZDsKICAgIHBsYWNlLWl0ZW1zOiBjZW50ZXI7CiAgICB3aWR0aDogMnJlbTsKICAgIGhlaWdodDogMnJlbTsKICAgIGJvcmRlci1yYWRpdXM6IDUwJTsKICAgIGJhY2tncm91bmQ6ICMwZDQwMzg7CiAgICBjb2xvcjogI2ZmZjsKICAgIGZvbnQtZmFtaWx5OiAiQnJpY29sYWdlIEdyb3Rlc3F1ZSIsIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDFyZW07CiAgICBmb250LXdlaWdodDogNzAwOwogIH0KCiAgLnByaW50LXJlcG9ydF9fYnJhbmQgc3Ryb25nIHsKICAgIGRpc3BsYXk6IGJsb2NrOwogICAgZm9udC1mYW1pbHk6ICJCcmljb2xhZ2UgR3JvdGVzcXVlIiwgc2Fucy1zZXJpZjsKICAgIGZvbnQtc2l6ZTogMS4wNXJlbTsKICAgIGxpbmUtaGVpZ2h0OiAxLjE7CiAgfQoKICAucHJpbnQtcmVwb3J0X19icmFuZCBzcGFuIHsKICAgIGRpc3BsYXk6IGJsb2NrOwogICAgY29sb3I6ICM1NDY0NWM7CiAgICBmb250LXNpemU6IDAuNzJyZW07CiAgfQoKICAucHJpbnQtcmVwb3J0X19tZXRhIHsKICAgIHRleHQtYWxpZ246IHJpZ2h0OwogICAgY29sb3I6ICM1NDY0NWM7CiAgICBmb250LXNpemU6IDAuN3JlbTsKICAgIGxpbmUtaGVpZ2h0OiAxLjU7CiAgfQoKICAucHJpbnQtcmVwb3J0X19tZXRhIHNwYW4gewogICAgZGlzcGxheTogYmxvY2s7CiAgfQoKICAucHJpbnQtcmVwb3J0X19zdW1tYXJ5IHsKICAgIGRpc3BsYXk6IGdyaWQ7CiAgICBncmlkLXRlbXBsYXRlLWNvbHVtbnM6IHJlcGVhdCg0LCAxZnIpOwogICAgZ2FwOiAwLjQ1cmVtOwogICAgbWFyZ2luOiAxcmVtIDAgMS4yNXJlbTsKICB9CgogIC5wcmludC1yZXBvcnRfX3N1bW1hcnkgPiBkaXYgewogICAgcGFkZGluZzogMC41NXJlbSAwLjY1cmVtOwogICAgYm9yZGVyOiAwLjA0cmVtIHNvbGlkICNjZmQ4ZDI7CiAgICBib3JkZXItcmFkaXVzOiAwLjM1cmVtOwogICAgYmFja2dyb3VuZDogI2YyZjZmMzsKICB9CgogIC5wcmludC1yZXBvcnRfX3N1bW1hcnkgc3BhbiB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIGNvbG9yOiAjNTQ2NDVjOwogICAgZm9udC1zaXplOiAwLjYycmVtOwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMDhlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgfQoKICAucHJpbnQtcmVwb3J0X19zdW1tYXJ5IHN0cm9uZyB7CiAgICBkaXNwbGF5OiBibG9jazsKICAgIG1hcmdpbi10b3A6IDAuMTVyZW07CiAgICBmb250LWZhbWlseTogIklCTSBQbGV4IE1vbm8iLCBtb25vc3BhY2U7CiAgICBmb250LXNpemU6IDAuOXJlbTsKICB9CgogIC5wcmludC1yZXBvcnQgaDIgewogICAgbWFyZ2luOiAxLjFyZW0gMCAwLjRyZW07CiAgICBjb2xvcjogIzBkNDAzODsKICAgIGZvbnQtZmFtaWx5OiAiQnJpY29sYWdlIEdyb3Rlc3F1ZSIsIHNhbnMtc2VyaWY7CiAgICBmb250LXNpemU6IDAuODZyZW07CiAgICBsZXR0ZXItc3BhY2luZzogMC4xZW07CiAgICB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOwogICAgYnJlYWstYWZ0ZXI6IGF2b2lkOwogIH0KCiAgLnByaW50LXJlcG9ydCB0YWJsZSB7CiAgICB3aWR0aDogMTAwJTsKICAgIGJvcmRlci1jb2xsYXBzZTogY29sbGFwc2U7CiAgICBmb250LXNpemU6IDAuNjhyZW07CiAgfQoKICAucHJpbnQtcmVwb3J0IHRoZWFkIHsKICAgIGRpc3BsYXk6IHRhYmxlLWhlYWRlci1ncm91cDsKICB9CgogIC5wcmludC1yZXBvcnQgdGgsCiAgLnByaW50LXJlcG9ydCB0ZCB7CiAgICBwYWRkaW5nOiAwLjI4cmVtIDAuNHJlbTsKICAgIGJvcmRlcjogMC4wNHJlbSBzb2xpZCAjY2ZkOGQyOwogICAgdGV4dC1hbGlnbjogbGVmdDsKICAgIHZlcnRpY2FsLWFsaWduOiB0b3A7CiAgfQoKICAucHJpbnQtcmVwb3J0IHRoZWFkIHRoIHsKICAgIGJhY2tncm91bmQ6ICNlM2ViZTY7CiAgICBjb2xvcjogIzBkNDAzODsKICAgIGZvbnQtc2l6ZTogMC42cmVtOwogICAgbGV0dGVyLXNwYWNpbmc6IDAuMDZlbTsKICAgIHRleHQtdHJhbnNmb3JtOiB1cHBlcmNhc2U7CiAgfQoKICAucHJpbnQtcmVwb3J0IC5udW0gewogICAgZm9udC1mYW1pbHk6ICJJQk0gUGxleCBNb25vIiwgbW9ub3NwYWNlOwogICAgdGV4dC1hbGlnbjogcmlnaHQ7CiAgICB3aGl0ZS1zcGFjZTogbm93cmFwOwogIH0KCiAgLnByaW50LXJlcG9ydCB0Ym9keSB0ciB7CiAgICBicmVhay1pbnNpZGU6IGF2b2lkOwogIH0KCiAgLnByaW50LXJlcG9ydCB0Ym9keSB0cjpudGgtY2hpbGQoZXZlbikgewogICAgYmFja2dyb3VuZDogI2Y3ZjlmNzsKICB9CgogIC5wcmludC1yZXBvcnRfX2VtcHR5IHsKICAgIHBhZGRpbmc6IDAuNzVyZW07CiAgICBib3JkZXI6IDAuMDRyZW0gZGFzaGVkICNjZmQ4ZDI7CiAgICBjb2xvcjogIzU0NjQ1YzsKICAgIGZvbnQtc2l6ZTogMC43cmVtOwogIH0KCiAgLnByaW50LXJlcG9ydF9fZm9vdCB7CiAgICBkaXNwbGF5OiBmbGV4OwogICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuOwogICAgZ2FwOiAxcmVtOwogICAgbWFyZ2luLXRvcDogMS40cmVtOwogICAgcGFkZGluZy10b3A6IDAuNXJlbTsKICAgIGJvcmRlci10b3A6IDAuMDRyZW0gc29saWQgI2NmZDhkMjsKICAgIGNvbG9yOiAjNTQ2NDVjOwogICAgZm9udC1zaXplOiAwLjYycmVtOwogIH0KfQo=" media="print" />
     <script>
-      document.documentElement.classList.add('has-js')
+      document.documentElement.classList.add("has-js");
     </script>
-    <script type="module" crossorigin src="/11_Gilito/assets/index-CRJgFJrY.js"></script>
-    <link rel="stylesheet" crossorigin href="/11_Gilito/assets/index-QRwDvdQ2.css">
+    <script type="module" crossorigin src="/11_Gilito/assets/index-keBZk4KU.js"></script>
+    <link rel="stylesheet" crossorigin href="/11_Gilito/assets/index-BYWU7InF.css">
   </head>
 
   <body>
@@ -30,19 +36,50 @@
     <div class="cursor-ring" aria-hidden="true"></div>
 
     <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="icon-logo" viewBox="0 0 32 32">
-        <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+      <symbol id="icon-logo" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="12" fill="#0D4038" />
+        <circle cx="21" cy="9" r="3.5" fill="#ED7B22" />
         <path
-          d="M21.2 11.2a6.6 6.6 0 1 0 .1 9.3h-4.9v-4.2"
+          d="M21 7.1v3.8M19.1 9h3.8"
           fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
+          stroke="#FFC99E"
+          stroke-width="1.1"
           stroke-linecap="round"
-          stroke-linejoin="round"
         />
+        <path d="M11.5 18.8 13.2 14l4 3.4z" fill="#FFC99E" />
+        <path
+          d="M10 26.6c-2.4 0-3.2 1.4-3.2 3a2 2 0 0 0 3.4 1.4"
+          fill="none"
+          stroke="#FCFCF8"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <ellipse cx="19.5" cy="24.5" rx="9.5" ry="7.2" fill="#FCFCF8" />
+        <rect x="12.5" y="30.4" width="3.2" height="3.6" rx="1.1" fill="#FCFCF8" />
+        <rect x="23.5" y="30.4" width="3.2" height="3.6" rx="1.1" fill="#FCFCF8" />
+        <rect x="28.4" y="22" width="6.6" height="5.6" rx="2.8" fill="#FFC99E" />
+        <circle cx="30.8" cy="24.8" r="0.85" fill="#0D4038" />
+        <circle cx="33.3" cy="24.8" r="0.85" fill="#0D4038" />
+        <circle cx="24.8" cy="21.4" r="1.05" fill="#0D4038" />
+        <path
+          d="M15.5 18.6h7"
+          fill="none"
+          stroke="#ED7B22"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+        <path d="M20 12H5m6 6-6-6 6-6" />
       </symbol>
       <symbol id="icon-arrow-right" viewBox="0 0 24 24">
         <path d="M4 12h15M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="M6 9l6 6 6-6" />
       </symbol>
       <symbol id="icon-arrow-down-left" viewBox="0 0 24 24">
         <path d="M18 6L6 18M6 9v9h9" />
@@ -122,841 +159,784 @@
       <symbol id="icon-reset" viewBox="0 0 24 24">
         <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" />
       </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path
+          d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.1.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.1.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7V20a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.1-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.1-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
     </svg>
 
     <div class="toasts" id="toasts" aria-live="polite" aria-relevant="additions"></div>
 
-    <header class="site-header" id="site-header">
-      <div class="shell site-header__inner">
-        <a class="brand" href="#top" aria-label="Gilito, volver al inicio">
-          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+    <div class="app" id="app">
+      <aside class="drawer" id="drawer" aria-label="Navegación principal">
+        <div class="drawer__brand">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
             <use href="#icon-logo"></use>
           </svg>
-          <span class="brand__name">Gilito</span>
-        </a>
+          <span>
+            <span class="brand__name">Gilito</span>
+          </span>
+        </div>
 
-        <nav class="site-nav" aria-label="Principal">
-          <a href="#demo">Demo</a>
-          <a href="#budgets">Presupuestos</a>
-          <a href="#reports">Informes</a>
-          <a href="#utilities">Utilidades</a>
+        <nav class="drawer__nav" aria-label="Secciones">
+          <button class="drawer__link" type="button" data-view="resumen" aria-current="page">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-wallet"></use>
+            </svg>
+            <span>Resumen</span>
+          </button>
+          <button class="drawer__link" type="button" data-view="registro">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-receipt"></use>
+            </svg>
+            <span>Registro</span>
+          </button>
+          <button class="drawer__link" type="button" data-view="presupuestos">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-target"></use>
+            </svg>
+            <span>Presupuestos</span>
+          </button>
+          <button class="drawer__link" type="button" data-view="recurrentes">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-repeat"></use>
+            </svg>
+            <span>Recurrentes</span>
+          </button>
+          <button class="drawer__link" type="button" data-view="informes">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-chart"></use>
+            </svg>
+            <span>Informes</span>
+          </button>
+          <button class="drawer__link" type="button" data-view="tickets">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-camera"></use>
+            </svg>
+            <span>Tickets</span>
+          </button>
         </nav>
 
-        <a class="btn btn--small btn--amber" href="#demo">Probar la demo</a>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <noscript>
-        <div class="shell">
-          <p class="noscript">
-            La demo interactiva necesita JavaScript activado. El contenido de la página sigue
-            disponible sin él.
+        <div class="drawer__foot">
+          <button class="drawer__link" type="button" id="settings-button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-settings"></use>
+            </svg>
+            <span>Ajustes</span>
+          </button>
+          <button class="btn btn--small btn--ghost-light drawer__install" type="button" id="install-button" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-download"></use>
+            </svg>
+            Instalar app
+          </button>
+          <p class="drawer__privacy">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-lock"></use>
+            </svg>
+            Tus finanzas no viajan. Todo se guarda en este navegador.
           </p>
         </div>
-      </noscript>
+      </aside>
 
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero__glow" aria-hidden="true"></div>
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="hero__grain" aria-hidden="true"></div>
+      <div class="drawer__scrim" id="drawer-scrim" hidden></div>
 
-        <div class="shell hero__inner">
-          <div class="hero__copy">
-            <p class="eyebrow eyebrow--accent reveal">Control de gastos · Gilito</p>
-            <h1 class="hero__title" id="hero-title">
-              <span class="reveal" style="--reveal-delay: 0.08s">Tu mes,</span>
-              <span class="hero__title-accent reveal" style="--reveal-delay: 0.18s">bajo control.</span>
-            </h1>
-            <p class="hero__lede reveal" style="--reveal-delay: 0.3s">
-              Anota en segundos, reparte por categorías y deja que los presupuestos te avisen antes
-              de pasarte. Sin hojas de cálculo y sin cuentas pendientes.
-            </p>
-            <div class="hero__actions reveal" style="--reveal-delay: 0.4s">
-              <a class="btn btn--amber" href="#demo">
-                Probar la demo
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#icon-arrow-right"></use>
-                </svg>
-              </a>
-              <a class="btn btn--ghost-light" href="#utilities">Ver las utilidades</a>
-            </div>
-            <ul class="hero__facts reveal" style="--reveal-delay: 0.5s">
-              <li>Sin registro</li>
-              <li>100 % local</li>
-              <li>Exporta cuando quieras</li>
-            </ul>
-          </div>
+      <div class="app__content">
+        <header class="topbar">
+          <button
+            class="topbar__menu"
+            type="button"
+            id="menu-button"
+            aria-expanded="false"
+            aria-controls="drawer"
+            aria-label="Abrir menú"
+            title="Abrir menú"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-menu"></use>
+            </svg>
+          </button>
+          <svg class="topbar__brand" viewBox="0 0 40 40" aria-hidden="true">
+            <use href="#icon-logo"></use>
+          </svg>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="topbar__crumb" id="topbar-crumb">Resumen</span>
+          <span class="topbar__spacer" aria-hidden="true"></span>
+          <button
+            class="btn btn--small btn--amber"
+            type="button"
+            id="new-movement-button"
+            aria-label="Nuevo movimiento"
+            title="Nuevo movimiento"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-plus"></use>
+            </svg>
+            <span class="topbar__new-label">Nuevo movimiento</span>
+          </button>
+        </header>
 
-          <div class="hero__visual reveal" style="--reveal-delay: 0.35s" aria-hidden="true">
-            <div class="hero-ring"></div>
-
-            <figure class="hero-card">
-              <div class="hero-card__head">
-                <span>Este mes</span>
-                <span class="hero-card__pill" id="hero-month">Demo</span>
-              </div>
-              <p class="hero-card__balance">
-                <span>+1.050,52</span>
-                <span class="hero-card__unit">€</span>
+        <main id="main" class="views" tabindex="-1">
+          <noscript>
+            <div class="view">
+              <p class="noscript">
+                El dashboard interactivo necesita JavaScript activado para cambiar entre secciones.
               </p>
-              <p class="hero-card__caption">Balance disponible</p>
-
-              <div class="hero-card__bars">
-                <span style="--h: 38%"></span>
-                <span style="--h: 58%"></span>
-                <span style="--h: 46%"></span>
-                <span style="--h: 72%"></span>
-                <span style="--h: 54%"></span>
-                <span class="is-current" style="--h: 64%"></span>
-              </div>
-
-              <div class="hero-card__rows">
-                <div><span>Ingresos</span><b>2.450,00 €</b></div>
-                <div><span>Gastos</span><b>1.399,48 €</b></div>
-              </div>
-
-              <div class="hero-card__progress">
-                <span style="width: 57%"></span>
-              </div>
-              <p class="hero-card__foot">Has gastado el 57 % de tus ingresos.</p>
-            </figure>
-
-            <div class="hero-chip hero-chip--alert">
-              <span class="hero-chip__dot"></span>
-              <span><b>Ocio</b> al 88 %</span>
             </div>
+          </noscript>
 
-            <div class="hero-chip hero-chip--ticket">
-              <svg class="icon" viewBox="0 0 24 24">
-                <use href="#icon-repeat"></use>
-              </svg>
-              <span><b>Spotify</b> registrado solo</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker__track">
-          <span>Registro por voz</span><i>✳</i>
-          <span>Presupuestos con aviso</span><i>✳</i>
-          <span>Tickets en un parpadeo</span><i>✳</i>
-          <span>Recurrentes automáticos</span><i>✳</i>
-          <span>Informes claros</span><i>✳</i>
-          <span>CSV · Excel · PDF</span><i>✳</i>
-          <span>100 % local</span><i>✳</i>
-          <span>Registro por voz</span><i>✳</i>
-          <span>Presupuestos con aviso</span><i>✳</i>
-          <span>Tickets en un parpadeo</span><i>✳</i>
-          <span>Recurrentes automáticos</span><i>✳</i>
-          <span>Informes claros</span><i>✳</i>
-          <span>CSV · Excel · PDF</span><i>✳</i>
-          <span>100 % local</span><i>✳</i>
-        </div>
-      </div>
-
-      <section class="section demo" id="demo" aria-labelledby="demo-title">
-        <div class="shell">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--ink reveal">01 · Registro rápido</p>
-            <h2 class="section__title reveal" id="demo-title">Apunta, clasifica, listo.</h2>
-            <p class="section__note reveal">
-              Tres campos y un botón. O habla con naturalidad: «café con leche 3,50». Cada movimiento
-              actualiza el mes al instante.
-            </p>
-          </header>
-
-          <div class="demo__grid">
-            <form class="card form-card reveal" id="movement-form" novalidate>
-              <p class="eyebrow eyebrow--ink">Nuevo movimiento</p>
-              <h3 class="card__title">Añadir gasto o ingreso</h3>
-
-              <fieldset class="segmented">
-                <legend class="field__label">Tipo de movimiento</legend>
-                <label>
-                  <input type="radio" name="movement-type" value="expense" checked />
-                  <span>Gasto</span>
-                </label>
-                <label>
-                  <input type="radio" name="movement-type" value="income" />
-                  <span>Ingreso</span>
-                </label>
-              </fieldset>
-
-              <div class="field">
-                <label for="movement-concept">Concepto</label>
-                <div class="field__inline">
-                  <input
-                    type="text"
-                    id="movement-concept"
-                    name="concept"
-                    placeholder="Café, metro, alquiler…"
-                    autocomplete="off"
-                    aria-describedby="voice-status"
-                  />
-                  <button
-                    class="mic"
-                    type="button"
-                    id="voice-button"
-                    aria-pressed="false"
-                    title="Dictar movimiento"
-                  >
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <use href="#icon-mic"></use>
-                    </svg>
-                    <span class="visually-hidden">Dictar movimiento por voz</span>
-                  </button>
-                </div>
-                <p class="field__hint" id="voice-status" aria-live="polite">
-                  Prueba: «café con leche 3,50».
+          <!-- Resumen ------------------------------------------------------- -->
+          <section
+            class="view"
+            id="view-resumen"
+            data-view-panel="resumen"
+            aria-labelledby="resumen-title"
+          >
+            <div class="view__inner">
+              <header class="view__head">
+                <h1 class="view__title" id="resumen-title">Tu mes, bajo control.</h1>
+                <p class="view__note">
+                  Apunta un movimiento, clasifícalo y deja que los presupuestos te avisen antes de
+                  pasarte.
                 </p>
-              </div>
+              </header>
 
-              <div class="form-row">
-                <div class="field">
-                  <label for="movement-amount">Importe</label>
-                  <div class="field__wrap">
-                    <input
-                      type="text"
-                      id="movement-amount"
-                      name="amount"
-                      inputmode="decimal"
-                      placeholder="0,00"
-                      autocomplete="off"
-                    />
-                    <span class="field__suffix" aria-hidden="true">EUR</span>
+              <div class="overview__grid">
+                <aside class="summary" aria-labelledby="summary-title">
+                  <div class="summary__head">
+                    <p class="eyebrow eyebrow--accent">Este mes</p>
+                    <h2 class="summary__title" id="summary-title">Resumen</h2>
                   </div>
-                </div>
 
-                <div class="field">
-                  <label for="movement-date">Fecha</label>
-                  <input type="date" id="movement-date" name="date" />
+                  <dl class="summary__stats">
+                    <div>
+                      <dt>Ingresos</dt>
+                      <dd><output id="summary-income">0</output> <span>EUR</span></dd>
+                    </div>
+                    <div>
+                      <dt>Gastos</dt>
+                      <dd><output id="summary-expense">0</output> <span>EUR</span></dd>
+                    </div>
+                    <div class="summary__balance">
+                      <dt>Balance</dt>
+                      <dd><output id="summary-balance">0</output> <span>EUR</span></dd>
+                    </div>
+                  </dl>
+
+                  <div class="summary__meter" aria-hidden="true">
+                    <span class="summary__meter-fill" id="summary-meter"></span>
+                  </div>
+                  <p class="summary__note" id="summary-note">Calculando el mes…</p>
+
+                  <div class="summary__alerts">
+                    <div class="summary__alerts-head">
+                      <h3 id="alerts-title">Avisos</h3>
+                      <span class="badge" id="alerts-count" aria-label="0 avisos">0</span>
+                    </div>
+                    <ul
+                      class="alerts"
+                      id="alerts-list"
+                      tabindex="0"
+                      aria-labelledby="alerts-title"
+                    ></ul>
+                  </div>
+                </aside>
+
+                <article class="ticket panel" aria-labelledby="movements-title">
+                  <header class="ticket__head">
+                    <span class="ticket__badge" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24">
+                        <use href="#icon-receipt"></use>
+                      </svg>
+                    </span>
+                    <div class="ticket__heading">
+                      <h2 class="ticket__title" id="movements-title">Movimientos de este mes</h2>
+                      <p class="ticket__note">
+                        Lo último entra arriba. Puedes deshacer cualquier borrado.
+                      </p>
+                    </div>
+                  </header>
+                  <ul
+                    class="movements"
+                    id="movement-list"
+                    tabindex="0"
+                    aria-labelledby="movements-title"
+                  ></ul>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- Registro ------------------------------------------------------- -->
+          <section
+            class="view"
+            id="view-record"
+            data-view-panel="registro"
+            aria-labelledby="record-title"
+            hidden
+          >
+            <div class="view__inner">
+              <header class="view__head">
+                <h1 class="view__title" id="record-title">Apunta cada movimiento en segundos.</h1>
+                <p class="view__note">
+                  Tipo, importe y categoría en tres pasos. Lo que apuntes aparece al instante en el
+                  resumen del mes.
+                </p>
+              </header>
+
+              <div class="record__wrap">
+                <form class="card form-card" id="movement-form" novalidate>
+                  <p class="eyebrow eyebrow--ink">Nuevo movimiento</p>
+
+                  <h2 class="card__title">Añadir gasto o ingreso</h2>
+
+                  <ol class="wizard__steps" aria-label="Pasos del formulario">
+                    <li class="is-current" data-step-indicator="1" aria-current="step">
+                      <span class="wizard__step-num" aria-hidden="true">1</span> Tipo
+                    </li>
+                    <li data-step-indicator="2">
+                      <span class="wizard__step-num" aria-hidden="true">2</span> Importe
+                    </li>
+                    <li data-step-indicator="3">
+                      <span class="wizard__step-num" aria-hidden="true">3</span> Categoría
+                    </li>
+                  </ol>
+
+                  <div class="wizard__step" data-step="1">
+                    <fieldset class="segmented">
+                      <legend class="field__label">Tipo de movimiento</legend>
+                      <label>
+                        <input type="radio" name="movement-type" value="expense" checked />
+                        <span>Gasto</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="movement-type" value="income" />
+                        <span>Ingreso</span>
+                      </label>
+                    </fieldset>
+                    <div class="field">
+                      <label for="movement-concept">Concepto</label>
+                      <div class="field__inline">
+                        <input
+                          type="text"
+                          id="movement-concept"
+                          name="concept"
+                          placeholder="Café, metro, alquiler…"
+                          autocomplete="off"
+                          aria-describedby="voice-status"
+                        />
+                        <button
+                          class="mic"
+                          type="button"
+                          id="voice-button"
+                          aria-pressed="false"
+                          title="Dictar movimiento"
+                        >
+                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#icon-mic"></use>
+                          </svg>
+                          <span class="visually-hidden">Dictar movimiento por voz</span>
+                        </button>
+                      </div>
+                      <p class="field__hint" id="voice-status" aria-live="polite">
+                        Prueba: «café con leche 3,50».
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="wizard__step" data-step="2" hidden>
+                    <p class="wizard__step-title">
+                      ¿Cuánto y cuándo? Puedes dictar ambos datos en el paso anterior.
+                    </p>
+                    <div class="form-row">
+                      <div class="field">
+                        <label for="movement-amount">Importe</label>
+                        <div class="field__wrap">
+                          <input
+                            type="text"
+                            id="movement-amount"
+                            name="amount"
+                            inputmode="decimal"
+                            placeholder="0,00"
+                            autocomplete="off"
+                          />
+                          <span class="field__suffix" aria-hidden="true">EUR</span>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label for="movement-date">Fecha</label>
+                        <input type="date" id="movement-date" name="date" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="wizard__step" data-step="3" hidden>
+                    <div class="field">
+                      <label for="movement-category">Categoría</label>
+                      <div class="field__row">
+                        <select id="movement-category" name="category"></select>
+                        <button
+                          class="icon-btn icon-btn--outline"
+                          type="button"
+                          id="new-category-button"
+                          title="Crear categoría"
+                        >
+                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#icon-plus"></use>
+                          </svg>
+                          <span class="visually-hidden">Crear categoría</span>
+                        </button>
+                      </div>
+                    </div>
+                    <dl class="wizard__review">
+                      <div>
+                        <dt>Concepto</dt>
+                        <dd id="review-concept">—</dd>
+                      </div>
+                      <div>
+                        <dt>Importe</dt>
+                        <dd id="review-amount">—</dd>
+                      </div>
+                      <div>
+                        <dt>Fecha</dt>
+                        <dd id="review-date">—</dd>
+                      </div>
+                      <div>
+                        <dt>Tipo</dt>
+                        <dd id="review-type">—</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <p class="form__error" id="movement-error" role="alert" hidden></p>
+
+                  <div class="wizard__actions">
+                    <button class="btn btn--ghost" type="button" id="wizard-back" hidden>
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-arrow-left"></use>
+                      </svg>
+                      Anterior
+                    </button>
+                    <button class="btn btn--green" type="button" id="wizard-next">
+                      Siguiente
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-arrow-right"></use>
+                      </svg>
+                    </button>
+                    <button class="btn btn--green" type="submit" id="wizard-submit" hidden>
+                      <span id="movement-submit-label">Añadir gasto</span>
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-check"></use>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <p class="form-card__note">
+                    Los datos se guardan solo en este navegador. Nada viaja a un servidor.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- Presupuestos -------------------------------------------------- -->
+          <section
+            class="view"
+            id="view-budgets"
+            data-view-panel="presupuestos"
+            aria-labelledby="budgets-title"
+            hidden
+          >
+            <div class="view__inner">
+              <header class="view__head view__head--split">
+                <div>
+                  <h2 class="view__title" id="budgets-title">
+                    Límites que avisan antes de romperse.
+                  </h2>
+                  <p class="view__note">
+                    Un tope por categoría y una barra que cambia de color cuando te acercas. Toca el
+                    lápiz para ajustar cualquier límite.
+                  </p>
+                </div>
+                <dl class="budget-summary">
+                  <div>
+                    <dt>Presupuestado</dt>
+                    <dd id="budget-total-limit">0 €</dd>
+                  </div>
+                  <div>
+                    <dt>Gastado</dt>
+                    <dd id="budget-total-spent">0 €</dd>
+                  </div>
+                  <div>
+                    <dt>Disponible</dt>
+                    <dd id="budget-total-left">0 €</dd>
+                  </div>
+                </dl>
+              </header>
+
+              <div class="panel">
+                <div class="panel__scroll">
+                  <div class="budget-grid" id="budget-list"></div>
                 </div>
               </div>
 
-              <div class="field">
-                <label for="movement-category">Categoría</label>
-                <div class="field__row">
-                  <select id="movement-category" name="category"></select>
-                  <button
-                    class="icon-btn icon-btn--outline"
-                    type="button"
-                    id="new-category-button"
-                    title="Crear categoría"
-                  >
+              <p class="view__fineprint">
+                Los avisos se activan al alcanzar el 80 % del límite y se confirman al superarlo.
+                Las barras usan el elemento nativo <code>progress</code>.
+              </p>
+            </div>
+          </section>
+
+          <!-- Recurrentes --------------------------------------------------- -->
+          <section
+            class="view"
+            id="view-recurring"
+            data-view-panel="recurrentes"
+            aria-labelledby="recurring-title"
+            hidden
+          >
+            <div class="view__inner">
+              <header class="view__head">
+                <h2 class="view__title" id="recurring-title">
+                  Lo que llega cada mes, ya apuntado.
+                </h2>
+                <p class="view__note">
+                  Suscripciones, alquiler o nómina. Gilito registra lo vencido al abrir y avanza la
+                  fecha sola.
+                </p>
+              </header>
+
+              <div class="recurring__grid">
+                <div class="panel recurring__main">
+                  <ul
+                    class="recurring-list panel__scroll"
+                    id="recurring-list"
+                    tabindex="0"
+                    aria-labelledby="recurring-title"
+                  ></ul>
+                  <button class="btn btn--outline" type="button" id="add-recurring-button">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                       <use href="#icon-plus"></use>
                     </svg>
-                    <span class="visually-hidden">Crear categoría</span>
+                    Añadir recurrente
                   </button>
                 </div>
-              </div>
 
-              <p class="form__error" id="movement-error" role="alert" hidden></p>
-
-              <button class="btn btn--green" type="submit">
-                <span id="movement-submit-label">Añadir gasto</span>
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#icon-arrow-right"></use>
-                </svg>
-              </button>
-
-              <p class="form-card__note">
-                Los datos se guardan solo en este navegador. Nada viaja a un servidor.
-              </p>
-            </form>
-
-            <aside class="summary reveal" style="--reveal-delay: 0.12s" aria-labelledby="summary-title">
-              <div class="summary__head">
-                <p class="eyebrow eyebrow--accent">Este mes</p>
-                <h3 class="summary__title" id="summary-title">Resumen</h3>
-              </div>
-
-              <dl class="summary__stats">
-                <div>
-                  <dt>Ingresos</dt>
-                  <dd><output id="summary-income">0</output> <span>EUR</span></dd>
-                </div>
-                <div>
-                  <dt>Gastos</dt>
-                  <dd><output id="summary-expense">0</output> <span>EUR</span></dd>
-                </div>
-                <div class="summary__balance">
-                  <dt>Balance</dt>
-                  <dd><output id="summary-balance">0</output> <span>EUR</span></dd>
-                </div>
-              </dl>
-
-              <div class="summary__meter" aria-hidden="true">
-                <span class="summary__meter-fill" id="summary-meter"></span>
-              </div>
-              <p class="summary__note" id="summary-note">Calculando el mes…</p>
-
-              <div class="summary__alerts">
-                <div class="summary__alerts-head">
-                  <h4 id="alerts-title">Avisos</h4>
-                  <span class="badge" id="alerts-count" aria-label="0 avisos">0</span>
-                </div>
-                <ul class="alerts" id="alerts-list" tabindex="0" aria-labelledby="alerts-title"></ul>
-              </div>
-            </aside>
-          </div>
-
-          <article class="ticket reveal">
-            <header class="ticket__head">
-              <span class="ticket__badge" aria-hidden="true">
-                <svg class="icon" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg>
-              </span>
-              <div class="ticket__heading">
-                <h3 class="ticket__title" id="movements-title">Movimientos de este mes</h3>
-                <p class="ticket__note">Lo último entra arriba. Puedes deshacer cualquier borrado.</p>
-              </div>
-              <button class="btn btn--tiny btn--outline" type="button" id="reset-demo">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#icon-reset"></use>
-                </svg>
-                Restablecer demo
-              </button>
-            </header>
-            <ul class="movements" id="movement-list" tabindex="0" aria-labelledby="movements-title"></ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="section budgets" id="budgets" aria-labelledby="budgets-title">
-        <div class="shell">
-          <header class="section__head section__head--split">
-            <div>
-              <p class="eyebrow eyebrow--ink reveal">02 · Presupuestos</p>
-              <h2 class="section__title reveal" id="budgets-title">
-                Límites que avisan antes de romperse.
-              </h2>
-              <p class="section__note reveal">
-                Un tope por categoría y una barra que cambia de color cuando te acercas. Toca el
-                lápiz para ajustar cualquier límite.
-              </p>
-            </div>
-
-            <dl class="budget-summary reveal">
-              <div>
-                <dt>Presupuestado</dt>
-                <dd id="budget-total-limit">0 €</dd>
-              </div>
-              <div>
-                <dt>Gastado</dt>
-                <dd id="budget-total-spent">0 €</dd>
-              </div>
-              <div>
-                <dt>Disponible</dt>
-                <dd id="budget-total-left">0 €</dd>
-              </div>
-            </dl>
-          </header>
-
-          <div class="budget-grid" id="budget-list"></div>
-
-          <p class="section__fineprint reveal">
-            Los avisos se activan al alcanzar el 80 % del límite y se confirman al superarlo. Las
-            barras usan el elemento nativo <code>progress</code>.
-          </p>
-        </div>
-      </section>
-
-      <section class="section recurring" id="recurring" aria-labelledby="recurring-title">
-        <div class="shell">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--ink reveal">03 · Recurrentes</p>
-            <h2 class="section__title reveal" id="recurring-title">
-              Lo que llega cada mes, ya apuntado.
-            </h2>
-            <p class="section__note reveal">
-              Suscripciones, alquiler o nómina. Gilito registra lo vencido al abrir y avanza la
-              fecha sola; tú decides qué se automatiza.
-            </p>
-          </header>
-
-          <div class="recurring__grid">
-            <div class="recurring__main reveal">
-              <ul class="recurring-list" id="recurring-list"></ul>
-              <button class="btn btn--outline" type="button" id="add-recurring-button">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#icon-plus"></use>
-                </svg>
-                Añadir recurrente
-              </button>
-            </div>
-
-            <aside class="recurring__aside reveal" style="--reveal-delay: 0.12s">
-              <p class="eyebrow eyebrow--accent">Compromiso mensual</p>
-              <p class="recurring__total" id="recurring-total">0 €</p>
-              <p class="recurring__aside-note">Gastos recurrentes activos, normalizados a un mes.</p>
-
-              <dl class="recurring__facts">
-                <div>
-                  <dt>Ingresos recurrentes</dt>
-                  <dd id="recurring-income">0 €</dd>
-                </div>
-                <div>
-                  <dt>Estado</dt>
-                  <dd id="recurring-count">0 de 0 activos</dd>
-                </div>
-              </dl>
-
-              <p class="recurring__tip">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <use href="#icon-spark"></use>
-                </svg>
-                Al abrir la demo, Spotify se registra solo porque vence hoy.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="section reports" id="reports" aria-labelledby="reports-title">
-        <div class="shell">
-          <header class="section__head section__head--split">
-            <div>
-              <p class="eyebrow eyebrow--ink reveal">04 · Gráficos e informes</p>
-              <h2 class="section__title reveal" id="reports-title">
-                Mira la película, no solo la foto.
-              </h2>
-              <p class="section__note reveal">
-                Evolución mensual, balance y reparto por categoría. Cambia el periodo y exporta
-                exactamente lo que estás viendo.
-              </p>
-            </div>
-
-            <fieldset class="segmented segmented--compact reveal">
-              <legend class="visually-hidden">Periodo del informe</legend>
-              <label>
-                <input type="radio" name="report-period" value="3m" />
-                <span>3 meses</span>
-              </label>
-              <label>
-                <input type="radio" name="report-period" value="6m" checked />
-                <span>6 meses</span>
-              </label>
-              <label>
-                <input type="radio" name="report-period" value="year" />
-                <span>Este año</span>
-              </label>
-            </fieldset>
-          </header>
-
-          <div class="reports__grid">
-            <div class="report-card reveal">
-              <dl class="kpis">
-                <div>
-                  <dt>Gastos</dt>
-                  <dd><output id="report-expense">0</output> <span>EUR</span></dd>
-                </div>
-                <div>
-                  <dt>Ingresos</dt>
-                  <dd><output id="report-income">0</output> <span>EUR</span></dd>
-                </div>
-                <div>
-                  <dt>Balance</dt>
-                  <dd><output id="report-balance">0</output> <span>EUR</span></dd>
-                </div>
-                <div>
-                  <dt>Gasto medio / mes</dt>
-                  <dd><output id="report-average">0</output> <span>EUR</span></dd>
-                </div>
-              </dl>
-
-              <figure class="chart">
-                <figcaption class="chart__head">
-                  <span class="chart__title">Evolución mensual</span>
-                  <span class="chart__legend">
-                    <span class="chart__key chart__key--expense">Gastos</span>
-                    <span class="chart__key chart__key--income">Ingresos</span>
-                  </span>
-                </figcaption>
-
-                <div class="chart__canvas" id="chart-evolution"></div>
-
-                <details class="chart__data">
-                  <summary>Ver los datos en tabla</summary>
-                  <div class="chart__table" id="chart-table"></div>
-                </details>
-              </figure>
-
-              <section class="breakdown" aria-labelledby="breakdown-title">
-                <h3 class="breakdown__title" id="breakdown-title">Reparto por categoría</h3>
-                <ul class="breakdown__list" id="category-breakdown"></ul>
-              </section>
-            </div>
-
-            <aside class="export-card reveal" style="--reveal-delay: 0.12s">
-              <p class="eyebrow eyebrow--accent">05 · Exportación</p>
-              <h3 class="export-card__title">Lleva la cuenta contigo.</h3>
-              <p class="export-card__scope" id="export-scope">Calculando movimientos…</p>
-
-              <div class="export-card__actions">
-                <button class="export-btn" type="button" id="export-csv">
-                  <span class="export-btn__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-file"></use></svg>
-                  </span>
-                  <span class="export-btn__copy">
-                    <strong>CSV</strong>
-                    <small>Para cualquier hoja de cálculo</small>
-                  </span>
-                  <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#icon-download"></use>
-                  </svg>
-                </button>
-
-                <button class="export-btn" type="button" id="export-excel">
-                  <span class="export-btn__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-chart"></use></svg>
-                  </span>
-                  <span class="export-btn__copy">
-                    <strong>Excel</strong>
-                    <small>Libro .xls listo para abrir</small>
-                  </span>
-                  <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#icon-download"></use>
-                  </svg>
-                </button>
-
-                <button class="export-btn" type="button" id="export-pdf">
-                  <span class="export-btn__icon" aria-hidden="true">
-                    <svg class="icon" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg>
-                  </span>
-                  <span class="export-btn__copy">
-                    <strong>PDF</strong>
-                    <small>Informe imprimible con totales</small>
-                  </span>
-                  <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#icon-download"></use>
-                  </svg>
-                </button>
-              </div>
-
-              <p class="export-card__note">
-                CSV y Excel descargan el periodo visible. PDF abre el diálogo de impresión: elige
-                «Guardar como PDF».
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="section ocr" id="ocr" aria-labelledby="ocr-title">
-        <div class="shell">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--accent reveal">06 · Escaneo de tickets</p>
-            <h2 class="section__title reveal" id="ocr-title">Del papel al registro, sin teclear.</h2>
-            <p class="section__note reveal">
-              Una foto, tres datos y todo listo: comercio, fecha e importe. Esta demo simula la
-              lectura en tu navegador; no sube ninguna imagen.
-            </p>
-          </header>
-
-          <div class="ocr__grid">
-            <div class="ocr__stage reveal">
-              <div class="receipt" id="receipt" aria-hidden="true">
-                <div class="receipt__paper">
-                  <p class="receipt__shop">MERCADO DE LA PLAZA</p>
-                  <p class="receipt__address">C/ Mayor, 14 · Madrid</p>
-                  <p class="receipt__date" id="receipt-date">15 nov</p>
-
-                  <ul class="receipt__items">
-                    <li><span>Fruta y verdura</span><span>9,80</span></li>
-                    <li><span>Pan y quesos</span><span>6,45</span></li>
-                    <li><span>Despensa</span><span>7,60</span></li>
-                  </ul>
-
-                  <p class="receipt__total"><span>TOTAL</span><strong>23,85 €</strong></p>
-                  <p class="receipt__thanks">Gracias por su compra</p>
-                  <div class="receipt__barcode"></div>
-                </div>
-                <img id="receipt-preview" hidden alt="Foto del ticket seleccionada" />
-                <span class="receipt__scanline"></span>
+                <aside class="recurring__aside" aria-labelledby="recurring-total-title">
+                  <p class="eyebrow eyebrow--accent">Compromiso mensual</p>
+                  <h3 class="visually-hidden" id="recurring-total-title">Compromiso mensual</h3>
+                  <p class="recurring__total" id="recurring-total">0 €</p>
+                  <p class="recurring__aside-note">
+                    Gastos recurrentes activos, normalizados a un mes.
+                  </p>
+                  <dl class="recurring__facts">
+                    <div>
+                      <dt>Ingresos recurrentes</dt>
+                      <dd id="recurring-income">0 €</dd>
+                    </div>
+                    <div>
+                      <dt>Estado</dt>
+                      <dd id="recurring-count">0 de 0 activos</dd>
+                    </div>
+                  </dl>
+                  <p class="recurring__tip">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <use href="#icon-spark"></use>
+                    </svg>
+                    Los recurrentes activos se registran solos en su fecha y avanzan al siguiente
+                    ciclo.
+                  </p>
+                </aside>
               </div>
             </div>
+          </section>
 
-            <div class="ocr__copy reveal" style="--reveal-delay: 0.12s">
-              <ol class="ocr__steps">
-                <li>
-                  <span class="ocr__step-num" aria-hidden="true">1</span>
-                  <div>
-                    <h3>Haz la foto</h3>
-                    <p>Sube una imagen o usa la cámara del móvil.</p>
+          <!-- Informes ------------------------------------------------------ -->
+          <section
+            class="view"
+            id="view-reports"
+            data-view-panel="informes"
+            aria-labelledby="reports-title"
+            hidden
+          >
+            <div class="view__inner">
+              <header class="view__head view__head--split">
+                <div>
+                  <h2 class="view__title" id="reports-title">Mira la película, no solo la foto.</h2>
+                  <p class="view__note">
+                    Evolución mensual, balance y reparto por categoría. Cambia el periodo y exporta
+                    exactamente lo que estás viendo.
+                  </p>
+                </div>
+                <fieldset class="segmented segmented--compact">
+                  <legend class="visually-hidden">Periodo del informe</legend>
+                  <label
+                    ><input type="radio" name="report-period" value="3m" /><span
+                      >3 meses</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="report-period" value="6m" checked /><span
+                      >6 meses</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="report-period" value="year" /><span
+                      >Este año</span
+                    ></label
+                  >
+                </fieldset>
+              </header>
+
+              <div class="reports__grid">
+                <div class="panel report-card">
+                  <dl class="kpis">
+                    <div>
+                      <dt>Gastos</dt>
+                      <dd><output id="report-expense">0</output> <span>EUR</span></dd>
+                    </div>
+                    <div>
+                      <dt>Ingresos</dt>
+                      <dd><output id="report-income">0</output> <span>EUR</span></dd>
+                    </div>
+                    <div>
+                      <dt>Balance</dt>
+                      <dd><output id="report-balance">0</output> <span>EUR</span></dd>
+                    </div>
+                    <div>
+                      <dt>Gasto medio / mes</dt>
+                      <dd><output id="report-average">0</output> <span>EUR</span></dd>
+                    </div>
+                  </dl>
+
+                  <figure class="chart">
+                    <figcaption class="chart__head">
+                      <span class="chart__title">Evolución mensual</span>
+                      <span class="chart__legend">
+                        <span class="chart__key chart__key--expense">Gastos</span>
+                        <span class="chart__key chart__key--income">Ingresos</span>
+                      </span>
+                    </figcaption>
+                    <div class="chart__canvas" id="chart-evolution"></div>
+                    <details class="chart__data">
+                      <summary>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <use href="#icon-chevron"></use>
+                        </svg>
+                        Ver los datos en tabla
+                      </summary>
+                      <div class="chart__table" id="chart-table"></div>
+                    </details>
+                  </figure>
+
+                  <section class="breakdown" aria-labelledby="breakdown-title">
+                    <h3 class="breakdown__title" id="breakdown-title">Reparto por categoría</h3>
+                    <ul class="breakdown__list" id="category-breakdown"></ul>
+                  </section>
+                </div>
+
+                <aside class="export-card" aria-labelledby="export-title">
+                  <p class="eyebrow eyebrow--accent">05 · Exportación</p>
+                  <h3 class="export-card__title" id="export-title">Lleva la cuenta contigo.</h3>
+                  <p class="export-card__scope" id="export-scope">Calculando movimientos…</p>
+                  <div class="export-card__actions">
+                    <button class="export-btn" type="button" id="export-csv">
+                      <span class="export-btn__icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24">
+                          <use href="#icon-file"></use>
+                        </svg>
+                      </span>
+                      <span class="export-btn__copy"
+                        ><strong>CSV</strong><small>Para cualquier hoja de cálculo</small></span
+                      >
+                      <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-download"></use>
+                      </svg>
+                    </button>
+                    <button class="export-btn" type="button" id="export-excel">
+                      <span class="export-btn__icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24">
+                          <use href="#icon-chart"></use>
+                        </svg>
+                      </span>
+                      <span class="export-btn__copy"
+                        ><strong>Excel</strong><small>Libro .xls listo para abrir</small></span
+                      >
+                      <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-download"></use>
+                      </svg>
+                    </button>
+                    <button class="export-btn" type="button" id="export-pdf">
+                      <span class="export-btn__icon" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24">
+                          <use href="#icon-receipt"></use>
+                        </svg>
+                      </span>
+                      <span class="export-btn__copy"
+                        ><strong>PDF</strong><small>Informe imprimible con totales</small></span
+                      >
+                      <svg class="export-btn__arrow" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-download"></use>
+                      </svg>
+                    </button>
                   </div>
-                </li>
-                <li>
-                  <span class="ocr__step-num" aria-hidden="true">2</span>
-                  <div>
-                    <h3>Gilito lee el ticket</h3>
-                    <p>Detecta comercio, fecha, importe y categoría probable.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="ocr__step-num" aria-hidden="true">3</span>
-                  <div>
-                    <h3>Revisa y añade</h3>
-                    <p>Los datos caen en el formulario. Solo tienes que confirmar.</p>
-                  </div>
-                </li>
-              </ol>
-
-              <div class="ocr__actions">
-                <button class="btn btn--amber" type="button" id="scan-sample">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#icon-camera"></use>
-                  </svg>
-                  Escanear ticket de ejemplo
-                </button>
-
-                <label class="btn btn--ghost-light btn--file">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <use href="#icon-upload"></use>
-                  </svg>
-                  Subir una foto
-                  <input
-                    class="visually-hidden"
-                    type="file"
-                    id="receipt-file"
-                    accept="image/*"
-                  />
-                </label>
+                  <p class="export-card__note">
+                    CSV y Excel descargan el periodo visible. PDF abre el diálogo de impresión:
+                    elige «Guardar como PDF».
+                  </p>
+                </aside>
               </div>
+            </div>
+          </section>
 
-              <p class="ocr__status" id="ocr-status" role="status" aria-live="polite">
-                Sube una foto o prueba con el ticket de ejemplo. La lectura se simula en local.
-              </p>
+          <!-- Tickets ------------------------------------------------------- -->
+          <section
+            class="view"
+            id="view-tickets"
+            data-view-panel="tickets"
+            aria-labelledby="ocr-title"
+            hidden
+          >
+            <div class="view__inner">
+              <header class="view__head">
+                <h2 class="view__title" id="ocr-title">Del papel al registro, sin teclear.</h2>
+                <p class="view__note">
+                  Una foto, tres datos y todo listo: comercio, fecha e importe. La lectura se simula
+                  en tu navegador; no sube ninguna imagen.
+                </p>
+              </header>
 
-              <div class="ocr__result" id="ocr-result" hidden>
-                <p class="eyebrow eyebrow--accent">Ticket leído</p>
-                <dl>
-                  <div><dt>Comercio</dt><dd id="ocr-merchant">—</dd></div>
-                  <div><dt>Fecha</dt><dd id="ocr-date">—</dd></div>
-                  <div><dt>Importe</dt><dd id="ocr-total">—</dd></div>
-                  <div><dt>Categoría</dt><dd id="ocr-category">—</dd></div>
-                </dl>
-                <div class="ocr__result-actions">
-                  <button class="btn btn--green" type="button" id="ocr-use">
-                    Llevar al registro
-                  </button>
-                  <button class="btn btn--ghost-light" type="button" id="ocr-reset">
-                    Escanear otro
-                  </button>
+              <div class="ocr__grid">
+                <div class="ocr__stage">
+                  <div class="receipt" id="receipt" aria-hidden="true">
+                    <div class="receipt__paper">
+                      <p class="receipt__shop">MERCADO DE LA PLAZA</p>
+                      <p class="receipt__address">C/ Mayor, 14 · Madrid</p>
+                      <p class="receipt__date" id="receipt-date">15 nov</p>
+                      <ul class="receipt__items">
+                        <li><span>Fruta y verdura</span><span>9,80</span></li>
+                        <li><span>Pan y quesos</span><span>6,45</span></li>
+                        <li><span>Despensa</span><span>7,60</span></li>
+                      </ul>
+                      <p class="receipt__total"><span>TOTAL</span><strong>23,85 €</strong></p>
+                      <p class="receipt__thanks">Gracias por su compra</p>
+                      <div class="receipt__barcode"></div>
+                    </div>
+                    <img id="receipt-preview" hidden alt="Foto del ticket seleccionada" />
+                    <span class="receipt__scanline"></span>
+                  </div>
+                </div>
+
+                <div class="panel ocr__copy">
+                  <ol class="ocr__steps">
+                    <li>
+                      <span class="ocr__step-num" aria-hidden="true">1</span>
+                      <div>
+                        <h3>Haz la foto</h3>
+                        <p>Sube una imagen o usa la cámara del móvil.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="ocr__step-num" aria-hidden="true">2</span>
+                      <div>
+                        <h3>Gilito lee el ticket</h3>
+                        <p>Detecta comercio, fecha, importe y categoría probable.</p>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="ocr__step-num" aria-hidden="true">3</span>
+                      <div>
+                        <h3>Revisa y añade</h3>
+                        <p>Los datos caen en el registro. Solo tienes que confirmar.</p>
+                      </div>
+                    </li>
+                  </ol>
+
+                  <div class="ocr__actions">
+                    <button class="btn btn--amber" type="button" id="scan-sample">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-camera"></use>
+                      </svg>
+                      Escanear ticket de ejemplo
+                    </button>
+                    <label class="btn btn--ghost btn--file">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <use href="#icon-upload"></use>
+                      </svg>
+                      Subir una foto
+                      <input
+                        class="visually-hidden"
+                        type="file"
+                        id="receipt-file"
+                        accept="image/*"
+                      />
+                    </label>
+                  </div>
+
+                  <p class="ocr__status" id="ocr-status" role="status" aria-live="polite">
+                    Sube una foto o prueba con el ticket de ejemplo. La lectura se simula en local.
+                  </p>
+
+                  <div class="ocr__result" id="ocr-result" hidden>
+                    <p class="eyebrow eyebrow--accent">Ticket leído</p>
+                    <dl>
+                      <div>
+                        <dt>Comercio</dt>
+                        <dd id="ocr-merchant">—</dd>
+                      </div>
+                      <div>
+                        <dt>Fecha</dt>
+                        <dd id="ocr-date">—</dd>
+                      </div>
+                      <div>
+                        <dt>Importe</dt>
+                        <dd id="ocr-total">—</dd>
+                      </div>
+                      <div>
+                        <dt>Categoría</dt>
+                        <dd id="ocr-category">—</dd>
+                      </div>
+                    </dl>
+                    <div class="ocr__result-actions">
+                      <button class="btn btn--green" type="button" id="ocr-use">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <use href="#icon-plus"></use>
+                        </svg>
+                        Llevar al registro
+                      </button>
+                      <button class="btn btn--ghost" type="button" id="ocr-reset">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                          <use href="#icon-reset"></use>
+                        </svg>
+                        Escanear otro
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="ocr__disclaimer">
+                    Demostración: el texto del ticket está simulado. En producción, el OCR se
+                    ejecuta en el dispositivo.
+                  </p>
                 </div>
               </div>
-
-              <p class="ocr__disclaimer">
-                Demostración: el texto del ticket está simulado. En producción, el OCR se ejecuta
-                en el dispositivo.
-              </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section utilities" id="utilities" aria-labelledby="utilities-title">
-        <div class="shell">
-          <header class="section__head">
-            <p class="eyebrow eyebrow--ink reveal">07 · Utilidades</p>
-            <h2 class="section__title reveal" id="utilities-title">Ocho piezas, una sola cuenta.</h2>
-            <p class="section__note reveal">
-              Todo lo que necesitas para saber dónde va el dinero, sin sumar funciones decorativas.
-            </p>
-          </header>
-
-          <div class="utilities__grid">
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">01</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-spark"></use></svg>
-                </span>
-              </div>
-              <h3>Registro rápido y accesible</h3>
-              <p>Añade gastos e ingresos en pocos clics o dicta la frase entera en voz alta.</p>
-              <a class="utility__link" href="#demo">Probar el registro <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">02</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-tag"></use></svg>
-                </span>
-              </div>
-              <h3>Categorización con etiquetas</h3>
-              <p>Rubros de serie y etiquetas propias. Cada movimiento encuentra su sitio.</p>
-              <a class="utility__link" href="#demo">Crear una etiqueta <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">03</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-target"></use></svg>
-                </span>
-              </div>
-              <h3>Presupuestos mensuales</h3>
-              <p>Un límite por categoría con barra de progreso y estados de aviso.</p>
-              <a class="utility__link" href="#budgets">Ver presupuestos <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">04</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-bell"></use></svg>
-                </span>
-              </div>
-              <h3>Alertas y recordatorios</h3>
-              <p>Avisos al 80 % del presupuesto y antes de que venza una factura.</p>
-              <a class="utility__link" href="#demo">Ver los avisos <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">05</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-repeat"></use></svg>
-                </span>
-              </div>
-              <h3>Gastos recurrentes</h3>
-              <p>Suscripciones, alquiler o nómina se registran solos y avanzan su fecha.</p>
-              <a class="utility__link" href="#recurring">Gestionar recurrentes <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">06</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-chart"></use></svg>
-                </span>
-              </div>
-              <h3>Gráficos e informes</h3>
-              <p>Evolución, balance e ingresos por periodos, con tabla de datos accesible.</p>
-              <a class="utility__link" href="#reports">Abrir informes <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">07</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-camera"></use></svg>
-                </span>
-              </div>
-              <h3>Escaneo de tickets</h3>
-              <p>Importe, fecha y comercio extraídos de una foto. Demo simulada en local.</p>
-              <a class="utility__link" href="#ocr">Probar el escáner <span aria-hidden="true">→</span></a>
-            </article>
-
-            <article class="utility reveal">
-              <div class="utility__top">
-                <span class="utility__index">08</span>
-                <span class="utility__icon" aria-hidden="true">
-                  <svg class="icon" viewBox="0 0 24 24"><use href="#icon-download"></use></svg>
-                </span>
-              </div>
-              <h3>Exportación de datos</h3>
-              <p>CSV, Excel y PDF para contabilidad o copias de seguridad.</p>
-              <a class="utility__link" href="#reports">Exportar ahora <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="privacy" aria-labelledby="privacy-title">
-        <div class="shell privacy__inner">
-          <div class="privacy__copy">
-            <p class="eyebrow eyebrow--ink reveal">Privacidad por diseño</p>
-            <h2 class="privacy__title reveal" id="privacy-title">Tus finanzas no viajan.</h2>
-            <p class="privacy__note reveal">
-              Gilito funciona entero en tu navegador. Sin cuentas, sin servidores y sin analítica.
-              Los datos viven en <code>localStorage</code> y puedes borrarlos cuando quieras.
-            </p>
-          </div>
-
-          <ul class="privacy__facts">
-            <li class="reveal">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-lock"></use></svg>
-              <div>
-                <h3>Sin registro</h3>
-                <p>No pedimos correo ni contraseña para probar la demo.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-wallet"></use></svg>
-              <div>
-                <h3>Datos locales</h3>
-                <p>El estado se guarda en este navegador, no en la nube.</p>
-              </div>
-            </li>
-            <li class="reveal">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-reset"></use></svg>
-              <div>
-                <h3>Borrado total</h3>
-                <p>Restablece la demo desde el panel y vuelve a empezar.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="final-cta" aria-labelledby="cta-title">
-        <div class="final-cta__mark" aria-hidden="true">€</div>
-        <div class="shell final-cta__inner">
-          <p class="eyebrow eyebrow--ink reveal">Empieza hoy</p>
-          <h2 class="final-cta__title reveal" id="cta-title">
-            Empieza por un café. <span>Y mira dónde va tu mes.</span>
-          </h2>
-          <div class="final-cta__actions reveal">
-            <a class="btn btn--green" href="#demo">
-              Abrir la demo
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <use href="#icon-arrow-right"></use>
-              </svg>
-            </a>
-            <a class="btn btn--outline-dark" href="#utilities">Repasar las utilidades</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="shell footer__inner">
-        <div class="footer__brand">
-          <a class="brand brand--footer" href="#top" aria-label="Gilito, volver al inicio">
-            <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-              <use href="#icon-logo"></use>
-            </svg>
-            <span class="brand__name">Gilito</span>
-          </a>
-          <p>Control de gastos local-first. Demo funcional, sin registro.</p>
-        </div>
-
-        <nav class="footer__nav" aria-label="Secciones">
-          <a href="#demo">Demo</a>
-          <a href="#budgets">Presupuestos</a>
-          <a href="#reports">Informes</a>
-          <a href="#ocr">Tickets</a>
-          <a href="#utilities">Utilidades</a>
-        </nav>
-
-        <p class="footer__note">© <span id="year">2026</span> Gilito · Hecho por Juan Estevez</p>
+          </section>
+        </main>
       </div>
-    </footer>
+    </div>
 
     <dialog class="dialog" id="budget-dialog" aria-labelledby="budget-dialog-title">
       <form class="dialog__form" id="budget-form">
         <button class="dialog__close" type="button" data-dialog-close aria-label="Cerrar">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
         </button>
-
         <p class="eyebrow eyebrow--ink">Presupuesto mensual</p>
         <h2 class="dialog__title" id="budget-dialog-title">Editar límite</h2>
         <p class="dialog__note" id="budget-dialog-category">Categoría</p>
-
         <div class="field">
           <label for="budget-limit">Límite mensual</label>
           <div class="field__wrap">
@@ -971,12 +951,20 @@
           </div>
           <p class="field__hint">Déjalo vacío para quitar el límite.</p>
         </div>
-
         <p class="form__error" id="budget-error" role="alert" hidden></p>
-
         <div class="dialog__actions">
-          <button class="btn btn--ghost" type="button" data-dialog-close>Cancelar</button>
-          <button class="btn btn--green" type="submit">Guardar límite</button>
+          <button class="btn btn--ghost" type="button" data-dialog-close>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-close"></use>
+            </svg>
+            Cancelar
+          </button>
+          <button class="btn btn--green" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-check"></use>
+            </svg>
+            Guardar límite
+          </button>
         </div>
       </form>
     </dialog>
@@ -984,13 +972,13 @@
     <dialog class="dialog" id="category-dialog" aria-labelledby="category-dialog-title">
       <form class="dialog__form" id="category-form">
         <button class="dialog__close" type="button" data-dialog-close aria-label="Cerrar">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
         </button>
-
         <p class="eyebrow eyebrow--ink">Nueva etiqueta</p>
         <h2 class="dialog__title" id="category-dialog-title">Crear categoría</h2>
         <p class="dialog__note">Una etiqueta propia para clasificar tus movimientos.</p>
-
         <div class="field">
           <label for="category-name">Nombre</label>
           <input
@@ -1000,24 +988,31 @@
             autocomplete="off"
           />
         </div>
-
         <fieldset class="segmented">
           <legend class="field__label">Tipo</legend>
-          <label>
-            <input type="radio" name="category-kind" value="expense" checked />
-            <span>Gasto</span>
-          </label>
-          <label>
-            <input type="radio" name="category-kind" value="income" />
-            <span>Ingreso</span>
-          </label>
+          <label
+            ><input type="radio" name="category-kind" value="expense" checked /><span
+              >Gasto</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="category-kind" value="income" /><span>Ingreso</span></label
+          >
         </fieldset>
-
         <p class="form__error" id="category-error" role="alert" hidden></p>
-
         <div class="dialog__actions">
-          <button class="btn btn--ghost" type="button" data-dialog-close>Cancelar</button>
-          <button class="btn btn--green" type="submit">Crear categoría</button>
+          <button class="btn btn--ghost" type="button" data-dialog-close>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-close"></use>
+            </svg>
+            Cancelar
+          </button>
+          <button class="btn btn--green" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-plus"></use>
+            </svg>
+            Crear categoría
+          </button>
         </div>
       </form>
     </dialog>
@@ -1025,13 +1020,13 @@
     <dialog class="dialog" id="recurring-dialog" aria-labelledby="recurring-dialog-title">
       <form class="dialog__form" id="recurring-form">
         <button class="dialog__close" type="button" data-dialog-close aria-label="Cerrar">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
         </button>
-
         <p class="eyebrow eyebrow--ink">Automatización</p>
         <h2 class="dialog__title" id="recurring-dialog-title">Nuevo recurrente</h2>
         <p class="dialog__note">Se registrará solo en la fecha indicada y avanzará cada ciclo.</p>
-
         <div class="field">
           <label for="recurring-concept">Concepto</label>
           <input
@@ -1041,7 +1036,6 @@
             autocomplete="off"
           />
         </div>
-
         <div class="form-row">
           <div class="field">
             <label for="recurring-amount">Importe</label>
@@ -1056,7 +1050,6 @@
               <span class="field__suffix" aria-hidden="true">EUR</span>
             </div>
           </div>
-
           <div class="field">
             <label for="recurring-type">Tipo</label>
             <select id="recurring-type">
@@ -1065,13 +1058,11 @@
             </select>
           </div>
         </div>
-
         <div class="form-row">
           <div class="field">
             <label for="recurring-category">Categoría</label>
             <select id="recurring-category"></select>
           </div>
-
           <div class="field">
             <label for="recurring-frequency">Frecuencia</label>
             <select id="recurring-frequency">
@@ -1081,37 +1072,99 @@
             </select>
           </div>
         </div>
-
         <div class="field">
           <label for="recurring-date">Próxima fecha</label>
           <input type="date" id="recurring-date" />
         </div>
-
         <p class="form__error" id="recurring-error" role="alert" hidden></p>
-
         <div class="dialog__actions">
-          <button class="btn btn--ghost" type="button" data-dialog-close>Cancelar</button>
-          <button class="btn btn--green" type="submit">Crear recurrente</button>
+          <button class="btn btn--ghost" type="button" data-dialog-close>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-close"></use>
+            </svg>
+            Cancelar
+          </button>
+          <button class="btn btn--green" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-check"></use>
+            </svg>
+            Crear recurrente
+          </button>
         </div>
       </form>
     </dialog>
 
-    <dialog class="dialog" id="reset-dialog" aria-labelledby="reset-dialog-title">
-      <form class="dialog__form" id="reset-form">
+    <dialog
+      class="dialog dialog--settings"
+      id="settings-dialog"
+      aria-labelledby="settings-dialog-title"
+    >
+      <form class="dialog__form" id="settings-form">
         <button class="dialog__close" type="button" data-dialog-close aria-label="Cerrar">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"></use></svg>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
         </button>
+        <p class="eyebrow eyebrow--ink">Preferencias</p>
+        <h2 class="dialog__title" id="settings-dialog-title">Ajustes</h2>
+        <p class="dialog__note">Todo se guarda únicamente en este navegador.</p>
 
-        <p class="eyebrow eyebrow--ink">Restablecer</p>
-        <h2 class="dialog__title" id="reset-dialog-title">¿Volver a los datos de ejemplo?</h2>
-        <p class="dialog__note">
-          Se borrarán los movimientos, categorías y presupuestos que hayas creado en esta demo.
-          Esta acción no se puede deshacer.
-        </p>
+        <div class="field settings__field">
+          <label for="settings-threshold">Avisar al alcanzar el</label>
+          <div class="settings__range">
+            <input
+              type="range"
+              id="settings-threshold"
+              name="threshold"
+              min="50"
+              max="100"
+              step="5"
+              value="80"
+            />
+            <output for="settings-threshold" id="settings-threshold-value">80 %</output>
+          </div>
+          <p class="field__hint">Del límite de cada presupuesto.</p>
+        </div>
+
+        <section class="settings__danger" aria-labelledby="settings-danger-title">
+          <div>
+            <h3 class="settings__danger-title" id="settings-danger-title">
+              Borrar todos los datos
+            </h3>
+            <p class="settings__danger-note">
+              Movimientos, categorías, presupuestos y recurrentes. No se puede deshacer.
+            </p>
+          </div>
+          <button class="btn btn--small btn--danger" type="button" id="settings-clear">
+            Borrar datos
+          </button>
+        </section>
+
+        <div class="settings__confirm" id="settings-confirm" hidden>
+          <p class="settings__confirm-text">¿Borrar permanentemente todo lo guardado?</p>
+          <div class="dialog__actions">
+            <button class="btn btn--ghost" type="button" id="settings-clear-cancel">
+              Cancelar
+            </button>
+            <button class="btn btn--danger" type="button" id="settings-clear-confirm">
+              Sí, borrar todo
+            </button>
+          </div>
+        </div>
 
         <div class="dialog__actions">
-          <button class="btn btn--ghost" type="button" data-dialog-close>Cancelar</button>
-          <button class="btn btn--danger" type="submit">Restablecer demo</button>
+          <button class="btn btn--ghost" type="button" data-dialog-close>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-close"></use>
+            </svg>
+            Cancelar
+          </button>
+          <button class="btn btn--green" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="#icon-check"></use>
+            </svg>
+            Guardar ajustes
+          </button>
         </div>
       </form>
     </dialog>
