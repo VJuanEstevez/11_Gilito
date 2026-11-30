@@ -1,44 +1,44 @@
-import { getBudgetStatuses, getBudgetUsage, setBudget, subscribe } from './store.js'
-import { notifyBudgetCrossing } from './alerts.js'
-import { openDialog, toast } from './ui.js'
-import { escapeHtml, formatMoney, formatPercent, parseAmount } from './utils.js'
+import { getBudgetStatuses, getBudgetUsage, setBudget, subscribe } from "./store.js";
+import { notifyBudgetCrossing } from "./alerts.js";
+import { openDialog, toast } from "./ui.js";
+import { escapeHtml, formatMoney, formatPercent, parseAmount } from "./utils.js";
 
-let editingId = null
+let editingId = null;
 
 function stateLabel(status, usage) {
-  if (status === 'none') return 'Sin límite definido'
-  if (status === 'over') return `Superado por ${formatMoney(Math.max(0, usage.spent - usage.limit))}`
-  if (status === 'near') return `Cerca del límite · quedan ${formatMoney(usage.remaining)}`
-  return `Quedan ${formatMoney(usage.remaining)}`
+  if (status === "none") return "Sin límite definido";
+  if (status === "over")
+    return `Superado por ${formatMoney(Math.max(0, usage.spent - usage.limit))}`;
+  if (status === "near") return `Cerca del límite · quedan ${formatMoney(usage.remaining)}`;
+  return `Quedan ${formatMoney(usage.remaining)}`;
 }
 
 function render() {
-  const list = document.getElementById('budget-list')
-  if (!list) return
+  const list = document.getElementById("budget-list");
+  if (!list) return;
 
-  const statuses = getBudgetStatuses()
-  const tracked = statuses.filter((item) => item.limit > 0)
-  const totalLimit = tracked.reduce((sum, item) => sum + item.limit, 0)
-  const totalSpent = tracked.reduce((sum, item) => sum + item.spent, 0)
+  const statuses = getBudgetStatuses();
+  const tracked = statuses.filter((item) => item.limit > 0);
+  const totalLimit = tracked.reduce((sum, item) => sum + item.limit, 0);
+  const totalSpent = tracked.reduce((sum, item) => sum + item.spent, 0);
 
-  const limitNode = document.getElementById('budget-total-limit')
-  const spentNode = document.getElementById('budget-total-spent')
-  const leftNode = document.getElementById('budget-total-left')
+  const limitNode = document.getElementById("budget-total-limit");
+  const spentNode = document.getElementById("budget-total-spent");
+  const leftNode = document.getElementById("budget-total-left");
 
-  if (limitNode) limitNode.textContent = formatMoney(totalLimit)
-  if (spentNode) spentNode.textContent = formatMoney(totalSpent)
-  if (leftNode) leftNode.textContent = formatMoney(Math.max(0, totalLimit - totalSpent))
+  if (limitNode) limitNode.textContent = formatMoney(totalLimit);
+  if (spentNode) spentNode.textContent = formatMoney(totalSpent);
+  if (leftNode) leftNode.textContent = formatMoney(Math.max(0, totalLimit - totalSpent));
 
   if (!statuses.length) {
     list.innerHTML = `
-      <p class="budget-empty">Crea una categoría de gasto para empezar a presupuestar.</p>`
-    return
+      <p class="budget-empty">Crea una categoría de gasto para empezar a presupuestar.</p>`;
+    return;
   }
 
   list.innerHTML = statuses
     .map((item) => {
-      const hasLimit = item.limit > 0
-      const percent = hasLimit ? Math.min(100, Math.round(item.ratio * 100)) : 0
+      const hasLimit = item.limit > 0;
 
       return `
         <article class="budget" data-state="${item.status}">
@@ -58,7 +58,7 @@ function render() {
 
           <p class="budget__figures">
             <strong>${formatMoney(item.spent)}</strong>
-            <span>${hasLimit ? `de ${formatMoney(item.limit)}` : 'sin límite'}</span>
+            <span>${hasLimit ? `de ${formatMoney(item.limit)}` : "sin límite"}</span>
           </p>
 
           ${
@@ -73,71 +73,71 @@ function render() {
           }
 
           <p class="budget__status">
-            <span class="budget__percent">${hasLimit ? `${formatPercent(item.ratio)}` : '—'}</span>
+            <span class="budget__percent">${hasLimit ? `${formatPercent(item.ratio)}` : "—"}</span>
             <span>${stateLabel(item.status, item)}</span>
           </p>
-        </article>`
+        </article>`;
     })
-    .join('')
+    .join("");
 }
 
 function initEdit() {
-  const list = document.getElementById('budget-list')
-  const dialog = document.getElementById('budget-dialog')
-  const form = document.getElementById('budget-form')
-  const input = document.getElementById('budget-limit')
-  const note = document.getElementById('budget-dialog-category')
-  const error = document.getElementById('budget-error')
-  if (!list || !dialog || !form || !input) return
+  const list = document.getElementById("budget-list");
+  const dialog = document.getElementById("budget-dialog");
+  const form = document.getElementById("budget-form");
+  const input = document.getElementById("budget-limit");
+  const note = document.getElementById("budget-dialog-category");
+  const error = document.getElementById("budget-error");
+  if (!list || !dialog || !form || !input) return;
 
-  list.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-budget-edit]')
-    if (!button) return
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-budget-edit]");
+    if (!button) return;
 
-    editingId = button.dataset.budgetEdit
-    const usage = getBudgetUsage(editingId)
+    editingId = button.dataset.budgetEdit;
+    const usage = getBudgetUsage(editingId);
 
-    note.textContent = `${usage.category.name} · presupuesto mensual`
-    input.value = usage.limit > 0 ? String(usage.limit).replace('.', ',') : ''
-    error.hidden = true
-    openDialog(dialog)
+    note.textContent = `${usage.category.name} · presupuesto mensual`;
+    input.value = usage.limit > 0 ? String(usage.limit).replace(".", ",") : "";
+    error.hidden = true;
+    openDialog(dialog);
 
-    window.setTimeout(() => input.select(), 60)
-  })
+    window.setTimeout(() => input.select(), 60);
+  });
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-    if (!editingId) return
+    if (!editingId) return;
 
-    const raw = input.value.trim()
-    const value = raw === '' ? 0 : parseAmount(raw)
+    const raw = input.value.trim();
+    const value = raw === "" ? 0 : parseAmount(raw);
 
     if (!Number.isFinite(value) || value < 0) {
-      error.textContent = 'Introduce un límite válido o déjalo vacío para quitarlo.'
-      error.hidden = false
-      input.focus()
-      return
+      error.textContent = "Introduce un límite válido o déjalo vacío para quitarlo.";
+      error.hidden = false;
+      input.focus();
+      return;
     }
 
-    const before = getBudgetUsage(editingId).ratio
-    error.hidden = true
-    setBudget(editingId, value)
-    dialog.close()
+    const before = getBudgetUsage(editingId).ratio;
+    error.hidden = true;
+    setBudget(editingId, value);
+    dialog.close();
 
     if (value === 0) {
-      toast('Límite retirado de la categoría.', { tone: 'success' })
+      toast("Límite retirado de la categoría.", { tone: "success" });
     } else {
-      toast(`Límite actualizado a ${formatMoney(value)}.`, { tone: 'success' })
-      notifyBudgetCrossing(editingId, before)
+      toast(`Límite actualizado a ${formatMoney(value)}.`, { tone: "success" });
+      notifyBudgetCrossing(editingId, before);
     }
 
-    editingId = null
-  })
+    editingId = null;
+  });
 }
 
 export function initBudgets() {
-  render()
-  initEdit()
-  subscribe(render)
+  render();
+  initEdit();
+  subscribe(render);
 }

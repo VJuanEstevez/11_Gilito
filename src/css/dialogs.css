@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* Diálogos                                                                   */
+
 /* -------------------------------------------------------------------------- */
 
 .dialog {
@@ -17,7 +19,7 @@
 .dialog::backdrop {
   background: rgb(7 38 31 / 0.62);
   backdrop-filter: blur(0.4rem);
-  -webkit-backdrop-filter: blur(0.4rem);
+  backdrop-filter: blur(0.4rem);
 }
 
 .dialog__form {
@@ -73,4 +75,3 @@
 .dialog .segmented {
   margin-bottom: 1.2rem;
 }
-

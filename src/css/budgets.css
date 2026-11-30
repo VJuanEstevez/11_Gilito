@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* Presupuestos                                                               */
+
 /* -------------------------------------------------------------------------- */
 
 .budget-summary {
@@ -101,7 +103,8 @@
   border-radius: var(--radius-pill);
   background: var(--green-mist);
   appearance: none;
-  -webkit-appearance: none;
+  appearance: none;
+
   --budget-fill: var(--green);
 }
 
@@ -184,4 +187,3 @@
   color: var(--muted);
   text-align: center;
 }
-

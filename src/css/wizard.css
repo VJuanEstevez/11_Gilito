@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* Formulario multipasos                                                      */
+
 /* -------------------------------------------------------------------------- */
 
 .wizard__steps {
@@ -23,7 +25,9 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: border-color 0.25s ease, color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .wizard__steps li.is-current {

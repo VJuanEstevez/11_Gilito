@@ -26,12 +26,12 @@
   --danger-light: #f0a48c;
   --danger-soft: #f4dcd4;
   --success: #2f6c4f;
-  --white: #ffffff;
+  --white: #fff;
 
   /* Tipografía */
   --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", menlo, monospace;
 
   /* Medidas del dashboard */
   --drawer-width: 15rem;

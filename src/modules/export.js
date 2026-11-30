@@ -1,78 +1,78 @@
-import { getReportContext } from './charts.js'
-import { SOURCE_LABELS, getBudgetStatuses, getCategory, subscribe } from './store.js'
-import { toast } from './ui.js'
+import { getReportContext } from "./charts.js";
+import { SOURCE_LABELS, getBudgetStatuses, getCategory, subscribe } from "./store.js";
+import { toast } from "./ui.js";
 import {
   escapeHtml,
   formatFullDate,
   formatMoney,
   formatPercent,
   formatShortNumeric,
-  todayISO
-} from './utils.js'
+  todayISO,
+} from "./utils.js";
 
 function download(content, mime, filename) {
-  const blob = new Blob([content], { type: mime })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
 
-  link.href = url
-  link.download = filename
-  link.rel = 'noopener'
-  document.body.append(link)
-  link.click()
-  link.remove()
+  link.href = url;
+  link.download = filename;
+  link.rel = "noopener";
+  document.body.append(link);
+  link.click();
+  link.remove();
 
-  window.setTimeout(() => URL.revokeObjectURL(url), 1500)
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 function updateScope(context = getReportContext()) {
-  const node = document.getElementById('export-scope')
-  if (!node) return
+  const node = document.getElementById("export-scope");
+  if (!node) return;
 
-  const count = context.movements.length
-  node.textContent = `${count} ${count === 1 ? 'movimiento' : 'movimientos'} · ${context.label}`
+  const count = context.movements.length;
+  node.textContent = `${count} ${count === 1 ? "movimiento" : "movimientos"} · ${context.label}`;
 }
 
 function csvCell(value) {
-  return `"${String(value ?? '').replaceAll('"', '""')}"`
+  return `"${String(value ?? "").replaceAll('"', '""')}"`;
 }
 
 function extractCsv() {
-  const context = getReportContext()
+  const context = getReportContext();
   const rows = [
-    ['Fecha', 'Tipo', 'Concepto', 'Categoría', 'Importe (EUR)', 'Origen'],
+    ["Fecha", "Tipo", "Concepto", "Categoría", "Importe (EUR)", "Origen"],
     ...context.movements.map((movement) => [
       formatShortNumeric(movement.date),
-      movement.type === 'income' ? 'Ingreso' : 'Gasto',
+      movement.type === "income" ? "Ingreso" : "Gasto",
       movement.concept,
       getCategory(movement.category).name,
-      movement.amount.toFixed(2).replace('.', ','),
-      SOURCE_LABELS[movement.source] || 'Manual'
-    ])
-  ]
+      movement.amount.toFixed(2).replace(".", ","),
+      SOURCE_LABELS[movement.source] || "Manual",
+    ]),
+  ];
 
-  const csv = `\uFEFF${rows.map((row) => row.map(csvCell).join(';')).join('\r\n')}`
-  const filename = `gilito-movimientos-${context.period}-${todayISO()}.csv`
+  const csv = `\uFEFF${rows.map((row) => row.map(csvCell).join(";")).join("\r\n")}`;
+  const filename = `gilito-movimientos-${context.period}-${todayISO()}.csv`;
 
-  download(csv, 'text/csv;charset=utf-8', filename)
-  toast(`CSV descargado · ${context.movements.length} movimientos.`, { tone: 'success' })
+  download(csv, "text/csv;charset=utf-8", filename);
+  toast(`CSV descargado · ${context.movements.length} movimientos.`, { tone: "success" });
 }
 
 function extractExcel() {
-  const context = getReportContext()
+  const context = getReportContext();
   const rows = context.movements
     .map(
       (movement) => `
         <tr>
           <td>${formatShortNumeric(movement.date)}</td>
-          <td>${movement.type === 'income' ? 'Ingreso' : 'Gasto'}</td>
+          <td>${movement.type === "income" ? "Ingreso" : "Gasto"}</td>
           <td>${escapeHtml(movement.concept)}</td>
           <td>${escapeHtml(getCategory(movement.category).name)}</td>
           <td style="mso-number-format:'0.00'">${movement.amount.toFixed(2)}</td>
-          <td>${SOURCE_LABELS[movement.source] || 'Manual'}</td>
+          <td>${SOURCE_LABELS[movement.source] || "Manual"}</td>
         </tr>`
     )
-    .join('')
+    .join("");
 
   const html = `
     <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
@@ -95,24 +95,24 @@ function extractExcel() {
           ${rows}
         </table>
       </body>
-    </html>`
+    </html>`;
 
-  const filename = `gilito-movimientos-${context.period}-${todayISO()}.xls`
-  download(html, 'application/vnd.ms-excel;charset=utf-8', filename)
-  toast(`Excel descargado · ${context.movements.length} movimientos.`, { tone: 'success' })
+  const filename = `gilito-movimientos-${context.period}-${todayISO()}.xls`;
+  download(html, "application/vnd.ms-excel;charset=utf-8", filename);
+  toast(`Excel descargado · ${context.movements.length} movimientos.`, { tone: "success" });
 }
 
 function statusLabel(status) {
-  if (status === 'over') return 'Superado'
-  if (status === 'near') return 'Cerca del límite'
-  if (status === 'ok') return 'En curso'
-  return 'Sin límite'
+  if (status === "over") return "Superado";
+  if (status === "near") return "Cerca del límite";
+  if (status === "ok") return "En curso";
+  return "Sin límite";
 }
 
 function buildPrintReport() {
-  const context = getReportContext()
-  const budgets = getBudgetStatuses()
-  const balance = context.totals.income - context.totals.expense
+  const context = getReportContext();
+  const budgets = getBudgetStatuses();
+  const balance = context.totals.income - context.totals.expense;
 
   return `
     <header class="print-report__head">
@@ -149,17 +149,17 @@ function buildPrintReport() {
               (movement) => `
                 <tr>
                   <td>${formatShortNumeric(movement.date)}</td>
-                  <td>${movement.type === 'income' ? 'Ingreso' : 'Gasto'}</td>
+                  <td>${movement.type === "income" ? "Ingreso" : "Gasto"}</td>
                   <td>${escapeHtml(movement.concept)}</td>
                   <td>${escapeHtml(getCategory(movement.category).name)}</td>
-                  <td>${SOURCE_LABELS[movement.source] || 'Manual'}</td>
-                  <td class="num">${movement.type === 'income' ? '+' : '−'}${formatMoney(movement.amount)}</td>
+                  <td>${SOURCE_LABELS[movement.source] || "Manual"}</td>
+                  <td class="num">${movement.type === "income" ? "+" : "−"}${formatMoney(movement.amount)}</td>
                 </tr>`
             )
-            .join('')}
+            .join("")}
         </tbody>
       </table>
-      ${context.movements.length ? '' : '<p class="print-report__empty">Sin movimientos en este periodo.</p>'}
+      ${context.movements.length ? "" : '<p class="print-report__empty">Sin movimientos en este periodo.</p>'}
     </section>
 
     <section>
@@ -175,12 +175,12 @@ function buildPrintReport() {
                 <tr>
                   <td>${escapeHtml(budget.category.name)}</td>
                   <td class="num">${formatMoney(budget.spent)}</td>
-                  <td class="num">${budget.limit > 0 ? formatMoney(budget.limit) : '—'}</td>
-                  <td class="num">${budget.limit > 0 ? formatPercent(budget.ratio) : '—'}</td>
+                  <td class="num">${budget.limit > 0 ? formatMoney(budget.limit) : "—"}</td>
+                  <td class="num">${budget.limit > 0 ? formatPercent(budget.ratio) : "—"}</td>
                   <td>${statusLabel(budget.status)}</td>
                 </tr>`
             )
-            .join('')}
+            .join("")}
         </tbody>
       </table>
     </section>
@@ -188,37 +188,37 @@ function buildPrintReport() {
     <footer class="print-report__foot">
       <span>Gilito · Finanzas en local</span>
       <span>Tus datos viven únicamente en este navegador.</span>
-    </footer>`
+    </footer>`;
 }
 
 function printReport() {
-  const container = document.getElementById('print-report')
-  if (!container) return
+  const container = document.getElementById("print-report");
+  if (!container) return;
 
-  container.innerHTML = buildPrintReport()
-  document.body.classList.add('is-printing')
+  container.innerHTML = buildPrintReport();
+  document.body.classList.add("is-printing");
 
   const cleanup = () => {
-    document.body.classList.remove('is-printing')
-    window.removeEventListener('afterprint', cleanup)
-  }
+    document.body.classList.remove("is-printing");
+    window.removeEventListener("afterprint", cleanup);
+  };
 
-  window.addEventListener('afterprint', cleanup)
+  window.addEventListener("afterprint", cleanup);
 
-  toast('Abriendo el informe. Elige «Guardar como PDF» en el diálogo de impresión.', {
-    duration: 6500
-  })
+  toast("Abriendo el informe. Elige «Guardar como PDF» en el diálogo de impresión.", {
+    duration: 6500,
+  });
 
-  window.setTimeout(() => window.print(), 120)
+  window.setTimeout(() => window.print(), 120);
 }
 
 export function initExport() {
-  document.getElementById('export-csv')?.addEventListener('click', extractCsv)
-  document.getElementById('export-excel')?.addEventListener('click', extractExcel)
-  document.getElementById('export-pdf')?.addEventListener('click', printReport)
+  document.getElementById("export-csv")?.addEventListener("click", extractCsv);
+  document.getElementById("export-excel")?.addEventListener("click", extractExcel);
+  document.getElementById("export-pdf")?.addEventListener("click", printReport);
 
-  document.addEventListener('gilito:report-change', () => updateScope())
-  subscribe(() => updateScope())
+  document.addEventListener("gilito:report-change", () => updateScope());
+  subscribe(() => updateScope());
 
-  updateScope()
+  updateScope();
 }

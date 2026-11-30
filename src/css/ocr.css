@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* OCR                                                                        */
+
 /* -------------------------------------------------------------------------- */
 
 .ocr__stage {
@@ -10,8 +12,7 @@
   border: 0.0625rem solid var(--line-on-dark);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(70% 55% at 50% 18%, rgb(20 88 76 / 0.9), rgb(7 38 31 / 0.5)),
-    var(--green-deep);
+    radial-gradient(70% 55% at 50% 18%, rgb(20 88 76 / 0.9), rgb(7 38 31 / 0.5)), var(--green-deep);
 }
 
 .receipt {
@@ -290,4 +291,3 @@
   font-size: 0.68rem;
   line-height: 1.5;
 }
-

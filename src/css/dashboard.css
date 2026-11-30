@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* Shell de la aplicación                                                     */
+
 /* -------------------------------------------------------------------------- */
 
 .app {
@@ -28,8 +30,7 @@
   padding: var(--pad-page);
   overflow: hidden;
   background:
-    radial-gradient(42rem 22rem at 105% -10%, rgb(237 123 34 / 0.07), transparent 62%),
-    var(--paper);
+    radial-gradient(42rem 22rem at 105% -10%, rgb(237 123 34 / 0.07), transparent 62%), var(--paper);
 }
 
 .view__inner {
@@ -51,7 +52,9 @@
   overflow-y: auto;
   background: var(--green-deep);
   color: var(--white);
+
   --focus-ring: var(--amber);
+
   scrollbar-width: thin;
   scrollbar-color: rgb(255 255 255 / 0.24) transparent;
 }
@@ -105,7 +108,9 @@
   font-size: 0.83rem;
   font-weight: 500;
   text-align: left;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .drawer__link:hover {

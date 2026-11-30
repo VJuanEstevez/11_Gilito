@@ -1,5 +1,7 @@
 /* -------------------------------------------------------------------------- */
+
 /* Ajustes                                                                    */
+
 /* -------------------------------------------------------------------------- */
 
 .dialog--settings {
@@ -14,7 +16,7 @@
 
 .settings__range input[type="range"] {
   appearance: none;
-  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 0.45rem;
   padding: 0;
@@ -26,7 +28,7 @@
 
 .settings__range input[type="range"]::-webkit-slider-thumb {
   appearance: none;
-  -webkit-appearance: none;
+  appearance: none;
   width: 1.3rem;
   height: 1.3rem;
   border: 0.1875rem solid var(--card);
